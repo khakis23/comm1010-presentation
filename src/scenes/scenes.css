@@ -390,8 +390,8 @@
 }
 
 /* ---------- 4 · Jack social media (automatic carousel) ---------- */
-/* A background loop of the moments in the speech: date-night selfie, trail photo, a group photo with
-   friends, then scrolling beside his partner at the end of the day. The fifth card repeats the first
+/* A background loop of the moments in the speech: date-night selfie, trail photo, a group selfie with
+   friends (amico art recoloured to the pana coral), then scrolling beside his partner at the end of the day. The fifth card repeats the first
    so the loop is seamless. No text and no clicks; it rolls on its own while Tyler talks. */
 
 .scene--social {
@@ -465,14 +465,15 @@
 }
 
 .scene--social[data-active] .social-viewport { animation: fade-in 0.9s ease both; }
-.scene--social[data-active] .social-track { animation: social-roll 18s var(--ease-walk) 1s infinite; }
+.scene--social[data-active] .social-track { animation: social-roll 20s linear 0.6s infinite; }
 
-/* Hold each scene, then roll one step; the last step lands on the copy of the first. */
+/* Always gliding: each step eases almost to a stop as a scene centres (a gentle snap), then picks up
+   again. The last step lands on the copy of the first, so the loop has no seam. */
 @keyframes social-roll {
-  0%, 20% { transform: translateX(0); }
-  25%, 45% { transform: translateX(calc(-1 * var(--step))); }
-  50%, 70% { transform: translateX(calc(-2 * var(--step))); }
-  75%, 95% { transform: translateX(calc(-3 * var(--step))); }
+  0% { transform: translateX(0); animation-timing-function: cubic-bezier(0.55, 0.12, 0.45, 0.88); }
+  25% { transform: translateX(calc(-1 * var(--step))); animation-timing-function: cubic-bezier(0.55, 0.12, 0.45, 0.88); }
+  50% { transform: translateX(calc(-2 * var(--step))); animation-timing-function: cubic-bezier(0.55, 0.12, 0.45, 0.88); }
+  75% { transform: translateX(calc(-3 * var(--step))); animation-timing-function: cubic-bezier(0.55, 0.12, 0.45, 0.88); }
   100% { transform: translateX(calc(-4 * var(--step))); }
 }
 
@@ -488,6 +489,9 @@
 .scene--social :is([data-layer="characters"], [data-layer="character"], [data-layer^="character-"]) {
   animation: ss-breathe 3.6s ease-in-out infinite;
 }
+
+/* The amico selfie nests sub-layers named "character"; breathe only its three top-level people. */
+.scene--social [data-storyset="social-group"] [data-layer="character"] { animation: none; }
 
 .scene--social :is([data-layer="plant"], [data-layer="plants"]) {
   animation: ss-sway 5s ease-in-out infinite alternate;

@@ -8,13 +8,14 @@ Tyler gives the speech. Each scene plays in the background behind him and suppor
 
 - **Read the speech, not just the visual note.** Before building, read the section's paragraph in [VisualC2APres.md](../VisualC2APres.md) and the paragraphs around it. Show the moments the speech actually describes, in the order he says them.
 - **No on-screen text.** No titles, captions, labels, name tags, chips or progress dots. The only exception is text that adds something the speech doesn't say and that really matters, such as a statistic or a quote he points to. If you think text is needed, ask Tyler first. Station headings stay in the HTML for the clicker and screen readers, hidden with `visually-hidden`.
+- **The action must be visible.** If the speech says he takes a selfie or checks his phone, the phone has to be in the picture. A group posing for an unseen camera doesn't count.
 - **Add nothing that wasn't asked for.** Every scene, stop and person must trace back to the visual note or the speech. Don't invent moments to fill a layout.
 - **Prefer automatic motion.** Background visuals should loop or advance on their own (for example, a carousel that rolls every few seconds) so Tyler doesn't have to click in time with his words. Use `data-beats` only when a reveal has to land on a specific sentence.
 
 ## Where art comes from
 
 - **Use whole Storyset scenes with their people left in.** Build them with `npm run storyset` from entries in [tools/storyset.json](../tools/storyset.json).
-- **The house style is Storyset "pana".** It's full color, with real skin tones, coral and charcoal. Don't use "bro" for new scenes, because it's monochrome. Use another style (cuate, amico, rafiki) only if pana has nothing, and keep a single station to a single style.
+- **The house style is Storyset "pana".** It's full color, with real skin tones, coral and charcoal. Don't use "bro" for new scenes, because it's monochrome. Use another style (cuate, amico, rafiki) only if pana has nothing. Amico is drawn the most like pana; bring a borrowed scene into the palette with the entry's `recolor` map (for example `{"#BA68C8": "#FF725E"}`), and drop its heavier ground and city backdrops.
 - **Don't draw, cut, mask, rotate or combine body parts.** That means no custom hands, phones or props, and no swapping arms between drawings. If no scene shows what the script needs, pick a different scene or ask Tyler. Don't build one.
 - **Open Peeps (`npm run peeps`, `tools/peeps/`) is retired for new scenes.** Existing Open Peeps stations can stay until they're replaced.
 
@@ -42,7 +43,7 @@ Only these moves, applied to whole scenes or to named `data-layer` groups:
 
 - **Entrances:** `rise-in`, fade, or slide. Panels arrive in sequence as the speaker names them, about 0.7–0.9 s apart.
 - **Layer motion:** small loops, like a person breathing (scaleY ~1%), a runner's stride bounce, plants swaying (±1.2°), background drift, or a gentle float.
-- **Automatic carousel:** a strip of scenes that holds each one for about 4–5 s, then rolls to the next and loops. Neighboring scenes peek in at the faded edges, and the ground can roll with the strip.
+- **Automatic carousel:** a strip of scenes that glides continuously and eases almost to a stop as each scene centers (a gentle snap, about 5 s per scene), then loops seamlessly. Neighboring scenes peek in at the faded edges, and the ground rolls with the strip.
 - **Between stations:** camera transitions (`data-transition`). Within a station, `data-beats` steps only when a reveal must land on a specific sentence.
 
 Animate only what the script describes. Don't invent gestures, characters or story beats.

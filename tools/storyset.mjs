@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Builds scenes from Storyset illustrations (https://storyset.com, free with attribution).
 // Entries default to the "bro" style; set "style" (rafiki, amico, pana, cuate) for full-color art.
-// List layers you don't want (backgrounds, characters, props) in "drop".
+// List layers you don't want (backgrounds, characters, props) in "drop". "recolor" maps hex colors to
+// others (e.g. {"#BA68C8": "#FF725E"} brings an amico scene into the pana palette).
 //
 //   node tools/storyset.mjs            build every entry in tools/storyset.json
 //   node tools/storyset.mjs <name>     build one entry
@@ -75,6 +76,9 @@ export function transform(svg, entry) {
   s = s.replace(/\bid="([^"]+)"/g, (_, id) => `id="${prefix}${id}"`);
   s = s.replace(/url\(#([^)]+)\)/g, (_, id) => `url(#${prefix}${id})`);
   s = s.replace(/xlink:href="#([^"]+)"/g, (_, id) => `xlink:href="#${prefix}${id}"`);
+  for (const [from, to] of Object.entries(entry.recolor ?? {})) {
+    s = s.replace(new RegExp(from.replace('#', '#?'), 'gi'), to);
+  }
   s = s.replace(/#92E3A9/gi, 'var(--ss-accent)');
   s = s.replace(/#263238/gi, 'var(--ss-ink)');
   s = s.replace(/(fill|stroke):\s*#fff(?:fff)?\b/gi, '$1:var(--ss-paper)');
