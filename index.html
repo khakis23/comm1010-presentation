@@ -251,9 +251,9 @@
             <h1 id="station-20-heading" class="visually-hidden" tabindex="-1">Three levels of friction</h1>
             <p class="game-phones"><span class="game-phone-icon" aria-hidden="true"></span>Phones out</p>
             <ol class="game-ladder">
-              <li class="game-rung" data-level="1"><span class="game-rung-level">Level 1</span><span class="game-rung-pts">+1</span><span class="game-rung-name">Lock an app</span></li>
-              <li class="game-rung" data-level="2"><span class="game-rung-level">Level 2</span><span class="game-rung-pts">+3</span><span class="game-rung-name">Delete an app</span></li>
-              <li class="game-rung" data-level="3"><span class="game-rung-level">Level 3</span><span class="game-rung-pts">+10</span><span class="game-rung-name">Delete an account</span></li>
+              <li class="game-rung" data-level="1"><span class="game-rung-level">Level 1</span><span class="game-rung-pts">+1</span></li>
+              <li class="game-rung" data-level="2"><span class="game-rung-level">Level 2</span><span class="game-rung-pts">+3</span></li>
+              <li class="game-rung" data-level="3"><span class="game-rung-level">Level 3</span><span class="game-rung-pts">+10</span></li>
             </ol>
             <p class="game-stack">Stack it: every app counts</p>
             <p class="game-goal">Class goal · 20</p>
@@ -355,42 +355,42 @@
           </div>
         </section>
 
-        <section id="station-18" class="station station-demo" data-station="18" data-transition="cut" inert aria-labelledby="station-18-heading">
-          <div class="demo-card demo-card--wide">
-            <p class="transition-pill">[TRANSITION: cut] · alias: none</p>
-            <h1 id="station-18-heading" tabindex="-1">Action and Telemetry Hub (Cut)</h1>
+        <!-- [QR CODE VOTING] then one beat to [SHOW RESULTS]. Keeps every board ID the presenter code updates. -->
+        <section id="station-18" class="station scene scene--hub" data-station="18" data-transition="slide" data-beats="1" inert aria-labelledby="station-18-heading">
+          <div class="scene-canvas">
             <div id="action-hub" data-widget="actions" data-goal="pending">
               <div id="action-instructions">
-                <ul>
-                  <li>Level 1: lock or hide an app for 1 point.</li>
-                  <li>Level 2: delete an app for 3 points.</li>
-                  <li>Level 3: delete an account for 10 points.</li>
+                <h1 id="station-18-heading" class="hub-title" tabindex="-1">Scan to log your points</h1>
+                <div class="hub-qr-card">
+                  <canvas id="vote-qr" role="img" aria-label="QR code for the voting page" hidden></canvas>
+                </div>
+                <ul class="hub-levels">
+                  <li data-level="1"><b>+1</b> per app locked</li>
+                  <li data-level="2"><b>+3</b> per app deleted</li>
+                  <li data-level="3"><b>+10</b> per account deleted</li>
                 </ul>
-                <canvas id="vote-qr" role="img" aria-label="QR code for the voting page" hidden></canvas>
-                <p><a id="vote-link" href="./vote.html">Open the voting page</a></p>
+                <p class="hub-link"><a id="vote-link" href="./vote.html">Open the voting page</a></p>
                 <p id="qr-status" role="status"></p>
               </div>
               <div id="action-telemetry">
-                <progress id="board-progress" max="20" value="0" aria-label="Progress toward the classroom goal"></progress>
+                <progress id="board-progress" class="visually-hidden" max="20" value="0" aria-label="Progress toward the classroom goal"></progress>
                 <dl id="board-totals">
-                  <dt>Goal</dt>
-                  <dd id="board-goal">20 points</dd>
-                  <dt>Total points</dt>
-                  <dd id="board-points">0</dd>
-                  <dt>Voters</dt>
-                  <dd id="board-voters">0</dd>
+                  <div class="hub-total"><dt class="visually-hidden">Total points</dt><dd id="board-points">0</dd></div>
+                  <div class="hub-sub"><dt>Goal</dt><dd id="board-goal">20 points</dd></div>
+                  <div class="hub-sub"><dt>Voters</dt><dd id="board-voters">0</dd></div>
                 </dl>
-                <p id="goal-achieved" hidden>Goal Achieved</p>
-                <p id="board-simulated" hidden></p>
-                <h2>Action breakdown</h2>
+                <div id="board-bar" class="hub-bar" aria-hidden="true">
+                  <span class="hub-fill"><span class="hub-seg" data-action="locked"></span><span class="hub-seg" data-action="fasted"></span><span class="hub-seg" data-action="deleted"></span></span>
+                  <span class="hub-goal-tick"><span>Goal 20</span></span>
+                </div>
+                <p id="goal-achieved" hidden>Goal achieved</p>
+                <h2 class="visually-hidden">Points by level</h2>
                 <dl id="board-breakdown">
-                  <dt>Apps locked</dt>
-                  <dd id="board-locked">0 actions · 0 points</dd>
-                  <dt>Apps deleted</dt>
-                  <dd id="board-fasted">0 actions · 0 points</dd>
-                  <dt>Accounts deleted</dt>
-                  <dd id="board-deleted">0 actions · 0 points</dd>
+                  <div data-level="1"><dt>Level 1</dt><dd id="board-locked">0 actions · 0 points</dd></div>
+                  <div data-level="2"><dt>Level 2</dt><dd id="board-fasted">0 actions · 0 points</dd></div>
+                  <div data-level="3"><dt>Level 3</dt><dd id="board-deleted">0 actions · 0 points</dd></div>
                 </dl>
+                <p id="board-simulated" hidden></p>
               </div>
             </div>
           </div>

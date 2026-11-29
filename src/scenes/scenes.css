@@ -857,13 +857,13 @@
   transform-origin: 50% 100%;
 }
 
-.game-rung[data-level="1"] { background: var(--l1); block-size: 52%; }
-.game-rung[data-level="2"] { background: var(--l2); block-size: 76%; }
+/* Heights exaggerate the jump in points: +10 stands about twice as tall as +3. */
+.game-rung[data-level="1"] { background: var(--l1); block-size: 34%; }
+.game-rung[data-level="2"] { background: var(--l2); block-size: 50%; }
 .game-rung[data-level="3"] { background: var(--l3); block-size: 100%; }
 
 .game-rung-level { font-size: 3cqh; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.92; }
 .game-rung-pts { font-size: 9cqh; font-weight: 800; line-height: 1; }
-.game-rung-name { font-size: 4.4cqh; font-weight: 800; line-height: 1.1; }
 
 .game-stack,
 .game-goal {
@@ -894,6 +894,256 @@
   from { transform: scaleY(0.2); opacity: 0; }
   to { transform: none; opacity: 1; }
 }
+
+/* QR voting (beat 0) then results (beat 1). The QR shrinks to a corner so latecomers can still scan it. */
+
+.scene--hub #action-hub {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.scene--hub #action-instructions {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.6s ease;
+}
+
+.hub-title {
+  position: absolute;
+  top: 9cqh;
+  left: 52cqw;
+  right: 5cqw;
+  margin: 0;
+  font-size: 7.6cqh;
+  font-weight: 800;
+  line-height: 1.05;
+  color: var(--ss-ink);
+  transition: opacity 0.5s ease;
+}
+
+/* The QR keeps its full white margin on a white card. */
+.hub-qr-card {
+  position: absolute;
+  top: 9cqh;
+  left: 8cqw;
+  inline-size: 78cqh;
+  block-size: 78cqh;
+  padding: 2cqh;
+  border-radius: 3cqh;
+  background: #FFFFFF;
+  box-shadow: 0 1.6cqh 3.6cqh rgb(120 70 50 / 0.1);
+  transition: all 0.9s var(--ease-walk);
+}
+
+.scene--hub #vote-qr {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.hub-levels {
+  position: absolute;
+  top: 36cqh;
+  left: 52cqw;
+  display: grid;
+  gap: 2.6cqh;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 4.2cqh;
+  font-weight: 800;
+  color: var(--ss-ink);
+  transition: opacity 0.5s ease;
+}
+
+.hub-levels b {
+  display: inline-block;
+  min-inline-size: 12cqh;
+  margin-inline-end: 1.4cqh;
+  padding: 0.2cqh 1.6cqh 0.5cqh;
+  border-radius: 99px;
+  color: #FFFFFF;
+  text-align: center;
+}
+
+.hub-levels [data-level="1"] b { background: var(--l1); }
+.hub-levels [data-level="2"] b { background: var(--l2); }
+.hub-levels [data-level="3"] b { background: var(--l3); }
+
+.hub-link {
+  position: absolute;
+  left: 52cqw;
+  bottom: 9cqh;
+  margin: 0;
+  font-size: 2.6cqh;
+  font-weight: 700;
+}
+
+.hub-link a { color: var(--muted); }
+
+.scene--hub #qr-status {
+  position: absolute;
+  left: 52cqw;
+  bottom: 5cqh;
+  margin: 0;
+  font-size: 2.4cqh;
+  color: var(--muted);
+}
+
+/* Results, hidden until the beat. */
+.scene--hub #action-telemetry {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.7s ease 0.2s;
+}
+
+.scene--hub #board-totals { margin: 0; }
+
+.hub-total {
+  position: absolute;
+  top: 7cqh;
+  left: 0;
+  right: 0;
+  text-align: center;
+}
+
+.hub-total dd {
+  margin: 0;
+  font-size: 26cqh;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--ss-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.hub-sub {
+  position: absolute;
+  top: 36cqh;
+  display: flex;
+  gap: 1cqh;
+  font-size: 3.2cqh;
+  font-weight: 800;
+  color: var(--muted);
+}
+
+.hub-sub:nth-child(2) { display: none; }
+.hub-sub:nth-child(3) { left: 0; right: 0; justify-content: center; }
+.hub-sub dt::after { content: ":"; }
+.hub-sub dd { margin: 0; color: var(--ss-ink); }
+
+.hub-bar {
+  --goal: 100%;
+  position: absolute;
+  top: 50cqh;
+  left: 8cqw;
+  right: 8cqw;
+  display: flex;
+  block-size: 11cqh;
+  border-radius: 99px;
+  background: #ECE4DA;
+}
+
+.hub-fill {
+  display: flex;
+  inline-size: 100%;
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.hub-seg {
+  flex: none;
+  block-size: 100%;
+  inline-size: 0;
+  transition: inline-size 0.9s var(--ease-out);
+}
+
+.hub-seg[data-action="locked"] { background: var(--l1); }
+.hub-seg[data-action="fasted"] { background: var(--l2); }
+.hub-seg[data-action="deleted"] { background: var(--l3); }
+
+.hub-goal-tick {
+  position: absolute;
+  top: -3cqh;
+  bottom: -3cqh;
+  left: var(--goal);
+  inline-size: 0.7cqh;
+  border-radius: 1cqh;
+  background: var(--ss-ink);
+  translate: -50% 0;
+  transition: left 0.9s var(--ease-out);
+}
+
+.hub-goal-tick span {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  translate: -50% -0.6cqh;
+  font-size: 3cqh;
+  font-weight: 800;
+  white-space: nowrap;
+  color: var(--ss-ink);
+}
+
+.scene--hub #goal-achieved {
+  position: absolute;
+  top: 36cqh;
+  right: 8cqw;
+  margin: 0;
+  padding: 0.4cqh 2.4cqh 0.8cqh;
+  border-radius: 99px;
+  background: var(--ss-ink);
+  color: #FFFFFF;
+  font-size: 3.2cqh;
+  font-weight: 800;
+}
+
+.scene--hub #board-breakdown {
+  position: absolute;
+  top: 70cqh;
+  left: 8cqw;
+  right: 8cqw;
+  display: flex;
+  justify-content: center;
+  gap: 3.6cqw;
+  margin: 0;
+  font-size: 3cqh;
+  font-weight: 800;
+}
+
+.scene--hub #board-breakdown > div { display: flex; align-items: center; gap: 1.2cqh; white-space: nowrap; }
+.scene--hub #board-breakdown dt { display: flex; align-items: center; gap: 1cqh; color: var(--ss-ink); }
+.scene--hub #board-breakdown dt::before { content: ""; inline-size: 2.8cqh; block-size: 2.8cqh; border-radius: 0.8cqh; background: var(--swatch); }
+.scene--hub #board-breakdown dd { margin: 0; color: var(--muted); }
+.scene--hub #board-breakdown [data-level="1"] { --swatch: var(--l1); }
+.scene--hub #board-breakdown [data-level="2"] { --swatch: var(--l2); }
+.scene--hub #board-breakdown [data-level="3"] { --swatch: var(--l3); }
+
+.scene--hub #board-simulated {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4cqh;
+  margin: 0;
+  text-align: center;
+  font-size: 2.2cqh;
+  color: var(--muted);
+}
+
+/* Beat 1: results take over; the QR moves to the bottom-right corner. */
+.scene--hub[data-beat="1"] #action-telemetry { opacity: 1; pointer-events: auto; }
+.scene--hub[data-beat="1"] :is(.hub-title, .hub-levels, .hub-link, #qr-status) { opacity: 0; }
+.scene--hub[data-beat="1"] .hub-qr-card {
+  top: 79cqh;
+  left: calc(100cqw - 21cqh);
+  inline-size: 17cqh;
+  block-size: 17cqh;
+  padding: 0.6cqh;
+  border-radius: 1.6cqh;
+}
+
+.scene--hub[data-active] #action-instructions { animation: fade-in 0.7s ease both; }
 
 /* ---------- Reduced motion ---------- */
 

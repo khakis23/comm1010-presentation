@@ -18,8 +18,9 @@ const shortcuts = get('single-key-shortcuts');
 const board = createSync({ role: 'presenter' });
 const camera = createSpatialCamera(viewport, (station) => {
   text('station-position', `Station ${station.index} / ${station.total}${station.beats ? ` · beat ${station.beat} / ${station.beats}` : ''}`);
-  previous.disabled = station.index === 1;
-  next.disabled = station.index === station.total;
+  // Beats count as steps: the last station can still advance through its own beats.
+  previous.disabled = station.index === 1 && !station.beat;
+  next.disabled = station.index === station.total && (station.beat ?? 0) >= (station.beats ?? 0);
   board.setStation(station);
 });
 const presentation = createPresenterMode({
@@ -125,10 +126,15 @@ board.subscribe((state) => {
   text('board-announcement',
     `${state.points} points from ${state.voters} votes.${goalAchieved ? ' Goal achieved.' : ''}`,
   );
+  // The results bar fills in each level's color; its scale grows past the goal so the goal marker stays honest.
+  const scale = Math.max(GOAL, state.points);
   for (const action of ACTION_NAMES) {
     const count = state.counts[action];
     text(`board-${action}`, `${count} ${count === 1 ? 'action' : 'actions'} · ${count * ACTIONS[action]} points`);
+    const segment = document.querySelector(`#board-bar [data-action="${action}"]`);
+    if (segment) segment.style.inlineSize = `${(count * ACTIONS[action] / scale) * 100}%`;
   }
+  get('board-bar')?.style.setProperty('--goal', `${(GOAL / scale) * 100}%`);
   let connection = connectionMessages[state.status];
   if (state.pendingReset) {
     connection = state.resetFailed || state.status === 'error'

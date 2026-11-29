@@ -8,7 +8,8 @@ Own the visual treatment, type, palette, motion, imagery and narrative of the CO
 - `#stage-viewport` fills the viewport and provides perspective. `#stage-world` contains `#station-1` through `#station-15`, each marked with `data-station`. Style station interiors, leaving the world and station transforms under camera control. The active station has `data-active`. The other stations use `inert`.
 - `#memory-experiment[data-state]` switches between `baseline` and `decayed`. Add `data-memory-card` to each example item and `data-decays` to the items hidden by the simulation.
 - `#lifespan-hours` and `#lifespan-result` form the attention calculator. `#friction-protocol[data-state]` switches between `default` and `shielded`.
-- `#action-hub[data-goal]` switches between `pending` and `achieved`. `#action-instructions` holds the QR and voting link. `#action-telemetry` holds the tally, goal progress, and action breakdown. Preserve the QR's full white margin and the plain voting link.
+- `#action-hub[data-goal]` switches between `pending` and `achieved`. Station 18 (the Action Hub, last in the deck) has one beat: beat 0 shows `#action-instructions` (QR, level reminder, voting link); beat 1 shows `#action-telemetry` (total, the `#board-bar` segments colored by level, goal marker, per-level breakdown) and moves the QR to a corner. Preserve the QR's full white margin and the plain voting link.
+- Stations 19–23 are the call to action: a wordless transition, the three-level overview, then one instruction slide per level (`data-level` sets the level color). These are the focus of the talk, so they carry exact button labels; see [.agents/SCENES.md](.agents/SCENES.md).
 
 Station headings are shared with the clicker. Keep the heading IDs, focus behavior, reduced-motion support, and live feedback. Keep the viewport and world transforms on their existing elements so all stations retain their relative positions.
 

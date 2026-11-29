@@ -30,8 +30,9 @@ sync.subscribe(({ station, status, controlStatus }) => {
 
   for (const button of commands) {
     button.disabled = !ready;
-    const atBoundary = station && ((button.dataset.command === 'prev' && station.index === 1)
-      || (button.dataset.command === 'next' && station.index === station.total));
+    // Next stays live on the last station: it may still have beats (the results reveal), and the
+    // presenter ignores a step past the end.
+    const atBoundary = station && button.dataset.command === 'prev' && station.index === 1;
     button.setAttribute('aria-disabled', String(!ready || atBoundary));
   }
 });
