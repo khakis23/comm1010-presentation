@@ -970,17 +970,6 @@
 .hub-levels [data-level="2"] b { background: var(--l2); }
 .hub-levels [data-level="3"] b { background: var(--l3); }
 
-.hub-link {
-  position: absolute;
-  left: 52cqw;
-  bottom: 9cqh;
-  margin: 0;
-  font-size: 2.6cqh;
-  font-weight: 700;
-}
-
-.hub-link a { color: var(--muted); }
-
 .scene--hub #qr-status {
   position: absolute;
   left: 52cqw;
@@ -1133,7 +1122,7 @@
 
 /* Beat 1: results take over; the QR moves to the bottom-right corner. */
 .scene--hub[data-beat="1"] #action-telemetry { opacity: 1; pointer-events: auto; }
-.scene--hub[data-beat="1"] :is(.hub-title, .hub-levels, .hub-link, #qr-status) { opacity: 0; }
+.scene--hub[data-beat="1"] :is(.hub-title, .hub-levels, #qr-status) { opacity: 0; }
 .scene--hub[data-beat="1"] .hub-qr-card {
   top: 79cqh;
   left: calc(100cqw - 21cqh);
