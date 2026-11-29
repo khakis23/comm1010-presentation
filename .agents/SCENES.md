@@ -2,6 +2,15 @@
 
 These rules apply to every illustrated station, whichever agent builds it. They exist because composing characters from parts (Open Peeps) cost hours per scene and still looked wrong. AI agents are reliable at choosing, framing, timing and animating finished art. They are unreliable at making new art.
 
+## A visual aid, not the speech
+
+Tyler gives the speech. Each scene plays in the background behind him and supports what he's saying, so it never has to explain itself.
+
+- **Read the speech, not just the visual note.** Before building, read the section's paragraph in [VisualC2APres.md](../VisualC2APres.md) and the paragraphs around it. Show the moments the speech actually describes, in the order he says them.
+- **No on-screen text.** No titles, captions, labels, name tags, chips or progress dots. The only exception is text that adds something the speech doesn't say and that really matters, such as a statistic or a quote he points to. If you think text is needed, ask Tyler first. Station headings stay in the HTML for the clicker and screen readers, hidden with `visually-hidden`.
+- **Add nothing that wasn't asked for.** Every scene, stop and person must trace back to the visual note or the speech. Don't invent moments to fill a layout.
+- **Prefer automatic motion.** Background visuals should loop or advance on their own (for example, a carousel that rolls every few seconds) so Tyler doesn't have to click in time with his words. Use `data-beats` only when a reveal has to land on a specific sentence.
+
 ## Where art comes from
 
 - **Use whole Storyset scenes with their people left in.** Build them with `npm run storyset` from entries in [tools/storyset.json](../tools/storyset.json).
@@ -33,8 +42,8 @@ Only these moves, applied to whole scenes or to named `data-layer` groups:
 
 - **Entrances:** `rise-in`, fade, or slide. Panels arrive in sequence as the speaker names them, about 0.7–0.9 s apart.
 - **Layer motion:** small loops, like a person breathing (scaleY ~1%), a runner's stride bounce, plants swaying (±1.2°), background drift, or a gentle float.
-- **Between stations:** camera transitions (`data-transition`). Within a station, `data-beats` steps.
-- **Text:** the handwritten title (Caveat) with a coral underline that draws itself in, and Nunito 800 captions taken from the script's own words.
+- **Automatic carousel:** a strip of scenes that holds each one for about 4–5 s, then rolls to the next and loops. Neighboring scenes peek in at the faded edges, and the ground can roll with the strip.
+- **Between stations:** camera transitions (`data-transition`). Within a station, `data-beats` steps only when a reveal must land on a specific sentence.
 
 Animate only what the script describes. Don't invent gestures, characters or story beats.
 
@@ -42,11 +51,11 @@ Animate only what the script describes. Don't invent gestures, characters or sto
 
 - Paper `#FBF6F0` with a soft white glow at the top. Coral `#F26B5B` for accents and coral-soft `#FDE7E1` for the circle behind each scene. Ink `#263238`.
 - Scenes sit on white cards with rounded corners and a soft warm shadow, or full-bleed when a section calls for one big moment.
-- Keep projector readability: captions at 3.5cqh or larger, titles at 11cqh or larger, and no text over busy art.
+- If approved text appears, keep it readable on a projector (at least 3.5cqh) and never over busy art.
 
 ## Workflow per scene
 
-1. Read the section in [VisualC2APres.md](../VisualC2APres.md).
+1. Read the section in [VisualC2APres.md](../VisualC2APres.md): the visual note and the speech paragraphs it accompanies.
 2. Search pana and show Tyler 2–3 candidate previews before building.
 3. Add the entries, build, crop, and place them in a station in `index.html`, styled in `src/scenes/scenes.css`.
 4. Check it in the browser at 1280×720, with no console errors, and share a screenshot.
