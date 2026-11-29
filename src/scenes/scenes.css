@@ -628,6 +628,184 @@
 @keyframes track-4 { 0%, 54.5% { opacity: 0; } 60%, 90.9% { opacity: 1; } 96.4%, 100% { opacity: 0; } }
 @keyframes track-5 { 0%, 90.9% { opacity: 0; } 96.4%, 100% { opacity: 1; } }
 
+/* ---------- Evil company: Meta's internal chat ---------- */
+/* An old-iPhone style thread. Each beat sends one message: typing dots for a moment, then a springy pop.
+   The quotes and source are the one place text belongs: evidence the speech cites, not a repeat of it. */
+
+.scene--chat {
+  --paper: #FBF6F0;
+  --coral: #F26B5B;
+  --coral-soft: #FDE7E1;
+  --muted: #66767D;
+}
+
+.scene--chat .scene-canvas { background: radial-gradient(60% 50% at 50% 0%, #FFFFFF 0%, transparent 70%), var(--paper); }
+
+.chat-head,
+.chat-source {
+  position: absolute;
+  left: 0;
+  right: 0;
+  margin: 0;
+  text-align: center;
+  font-size: 2.8cqh;
+  font-weight: 800;
+  color: var(--muted);
+}
+
+.chat-head { top: 5cqh; letter-spacing: 0.04em; }
+.chat-head::after {
+  content: "";
+  display: block;
+  inline-size: 60cqw;
+  block-size: 0.3cqh;
+  margin: 2cqh auto 0;
+  background: #E9E1D7;
+  border-radius: 1cqh;
+}
+
+.chat-source { bottom: 4.5cqh; font-size: 2.4cqh; opacity: 0; transition: opacity 0.6s ease 1s; }
+
+.chat-thread {
+  position: absolute;
+  top: 19cqh;
+  left: 12cqw;
+  right: 12cqw;
+  display: grid;
+  gap: 4.4cqh;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chat-row {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 1.6cqw;
+}
+
+.chat-row--me { flex-direction: row-reverse; }
+
+.chat-avatar {
+  flex: none;
+  inline-size: 13cqh;
+  block-size: 13cqh;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #FFFFFF;
+  box-shadow: 0 0 0 0.7cqh var(--coral-soft);
+}
+
+.scene .chat-avatar > svg { inline-size: 100%; block-size: 100%; }
+
+.chat-bubble {
+  position: relative;
+  max-inline-size: 72%;
+  margin: 0;
+  padding: 1.8cqh 2.6cqh 2cqh;
+  border-radius: 3.6cqh;
+  font-size: 4.3cqh;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.chat-row--them .chat-bubble {
+  background: #FFFFFF;
+  color: var(--ss-ink);
+  box-shadow: 0 0.3cqh 0 rgb(38 50 56 / 0.06), 0 1cqh 2.4cqh rgb(120 70 50 / 0.08);
+  border-bottom-left-radius: 0.8cqh;
+  transform-origin: 0% 100%;
+}
+
+.chat-row--me .chat-bubble {
+  background: var(--coral);
+  color: #FFFFFF;
+  border-bottom-right-radius: 0.8cqh;
+  transform-origin: 100% 100%;
+}
+
+.chat-delivered {
+  position: absolute;
+  right: calc(13cqh + 1.6cqw);
+  bottom: -3cqh;
+  font-size: 2cqh;
+  font-weight: 800;
+  color: var(--muted);
+  opacity: 0;
+}
+
+/* Typing dots sit where the bubble will land, then give way to it. */
+.chat-typing {
+  position: absolute;
+  bottom: 0;
+  display: flex;
+  gap: 0.8cqh;
+  padding: 2cqh 2.4cqh;
+  border-radius: 3.6cqh;
+  background: #ECE5DC;
+  opacity: 0;
+}
+
+.chat-row--them .chat-typing { left: calc(13cqh + 1.6cqw); border-bottom-left-radius: 0.8cqh; }
+.chat-row--me .chat-typing { right: calc(13cqh + 1.6cqw); border-bottom-right-radius: 0.8cqh; }
+
+.chat-typing i {
+  inline-size: 1.4cqh;
+  block-size: 1.4cqh;
+  border-radius: 50%;
+  background: #9AA5AA;
+  animation: typing-dot 0.9s ease-in-out infinite;
+}
+
+.chat-typing i:nth-child(2) { animation-delay: 0.15s; }
+.chat-typing i:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes typing-dot {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.6; }
+  30% { transform: translateY(-0.8cqh); opacity: 1; }
+}
+
+/* Hidden until sent. */
+.chat-row .chat-avatar,
+.chat-row .chat-bubble { opacity: 0; }
+
+/* Message n shows from beat n on; its entrance only plays when it first appears. */
+.scene--chat:is([data-beat="1"], [data-beat="2"], [data-beat="3"]) [data-msg="1"] :is(.chat-avatar, .chat-bubble),
+.scene--chat:is([data-beat="2"], [data-beat="3"]) [data-msg="2"] :is(.chat-avatar, .chat-bubble),
+.scene--chat[data-beat="3"] [data-msg="3"] :is(.chat-avatar, .chat-bubble) {
+  animation: bubble-pop 0.5s cubic-bezier(0.2, 1.5, 0.4, 1) 0.9s both;
+}
+
+.scene--chat[data-beat="1"] [data-msg="1"] .chat-typing,
+.scene--chat[data-beat="2"] [data-msg="2"] .chat-typing,
+.scene--chat[data-beat="3"] [data-msg="3"] .chat-typing {
+  animation: typing-show 1s ease both;
+}
+
+.scene--chat[data-beat="2"] [data-msg="2"] .chat-delivered,
+.scene--chat[data-beat="3"] [data-msg="3"] .chat-delivered { animation: fade-in 0.4s ease 1.5s both; }
+
+.scene--chat:is([data-beat="1"], [data-beat="2"], [data-beat="3"]) .chat-source { opacity: 1; }
+
+/* Like iMessage, a run of messages from one sender keeps the face on the latest only. */
+.scene--chat[data-beat="3"] [data-msg="2"] .chat-avatar { animation: avatar-hand-off 0.3s ease 0.9s both; }
+
+@keyframes avatar-hand-off { from { opacity: 1; } to { opacity: 0; } }
+
+@keyframes bubble-pop {
+  from { opacity: 0; transform: translateY(2cqh) scale(0.3); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes typing-show {
+  0% { opacity: 0; transform: scale(0.6); }
+  15%, 80% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: scale(0.9); }
+}
+
+.scene--chat[data-active] .chat-head { animation: fade-in 0.8s ease both; }
+
 /* ---------- Call to action ---------- */
 /* From here the slides are the focus, not a backdrop: words are allowed, but only the exact button labels and
    numbers people need. Every level slide shares one header (badge, name, points) and one color. */
