@@ -16,6 +16,6 @@
   {"name": "meet-campus", "style": "pana", "query": "college students", "id": 11060, "slug": "college-students", "drop": ["background-simple", "character-1"], "viewBox": "-60 4 870 489"},
   {"name": "social-selfie", "style": "pana", "query": "moment to remember", "id": 2048, "slug": "moment-to-remember", "drop": ["background-complete", "background-simple", "pictures"], "viewBox": "28 66 445 417"},
   {"name": "social-trail", "style": "pana", "query": "internet on the go", "id": 1188, "slug": "internet-on-the-go", "drop": ["background-simple", "wifi-cloud"], "viewBox": "42 55 436 386"},
-  {"name": "social-friends", "style": "pana", "query": "people talking", "id": 8025, "slug": "people-talking", "drop": ["background-complete", "background-simple"], "viewBox": "24 103 702 350"},
-  {"name": "social-wait", "style": "pana", "query": "bus stop", "id": 1211, "slug": "bus-stop", "drop": ["background-simple", "character-3"], "viewBox": "28 42 680 406"}
+  {"name": "social-group", "style": "pana", "query": "group photo", "id": 10756, "slug": "group-photo", "drop": ["background-simple", "background-complete", "speech-bubble-1", "speech-bubble-2"], "viewBox": "37 54 676 435"},
+  {"name": "social-scroll", "style": "pana", "query": "texting", "id": 2660, "slug": "texting", "drop": ["background-simple", "background-complete", "speech-bubbles"], "viewBox": "12 150 476 293"}
 ]

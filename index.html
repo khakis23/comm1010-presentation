@@ -75,8 +75,6 @@
         <section id="station-2" class="station scene scene--meet" data-station="2" data-transition="slide" data-mood="calm" inert aria-labelledby="station-2-heading">
           <div class="scene-canvas">
             <div class="meet-art" data-art="ss:meet-campus"></div>
-            <p class="meet-tag meet-tag--jack" aria-hidden="true">Jack</p>
-            <p class="meet-tag meet-tag--jill" aria-hidden="true">Jill</p>
             <h1 id="station-2-heading" class="visually-hidden" tabindex="-1">Meet Jack and Jill</h1>
           </div>
         </section>
@@ -84,48 +82,34 @@
         <!-- [SECTION: JACK INTRO] Storyset "Pana" scenes with their own characters -->
         <section id="station-3" class="station scene scene--jack-intro" data-station="3" data-transition="slide" data-mood="calm" inert aria-labelledby="station-3-heading">
           <div class="scene-canvas">
-            <h1 id="station-3-heading" class="intro-title" tabindex="-1">Jack</h1>
+            <h1 id="station-3-heading" class="visually-hidden" tabindex="-1">Jack</h1>
             <ul class="intro-panels">
               <li class="intro-panel" style="--i: 0">
                 <div class="intro-art" data-art="ss:jack-homework"></div>
-                <p class="intro-caption">STEM student</p>
               </li>
               <li class="intro-panel" style="--i: 1">
                 <div class="intro-art" data-art="ss:jack-trail"></div>
-                <p class="intro-caption">Avid trail runner</p>
               </li>
               <li class="intro-panel" style="--i: 2">
                 <div class="intro-art" data-art="ss:jack-hug"></div>
-                <p class="intro-caption">Long-term partner</p>
               </li>
             </ul>
           </div>
         </section>
 
-        <!-- [SECTION: JACK SOCIAL MEDIA] Rolling strip of Storyset "Pana" scenes, one stop per beat -->
-        <section id="station-4" class="station scene scene--social" data-station="4" data-transition="slide" data-beats="3" data-mood="calm" inert aria-labelledby="station-4-heading">
+        <!-- [SECTION: JACK SOCIAL MEDIA] Automatic carousel of Storyset "Pana" scenes: date-night selfie, trail photo, group photo with friends, scrolling beside his partner -->
+        <section id="station-4" class="station scene scene--social" data-station="4" data-transition="slide" data-mood="calm" inert aria-labelledby="station-4-heading">
           <div class="scene-canvas">
-            <h1 id="station-4-heading" class="social-title" tabindex="-1">Jack, online</h1>
-            <div class="social-road" aria-hidden="true"></div>
-            <ol class="social-track">
-              <li class="social-stop" data-stop="0">
-                <div class="social-art" data-art="ss:social-selfie"></div>
-                <p class="social-caption"><span class="social-chip">Instagram</span>Date-night photos with his partner</p>
-              </li>
-              <li class="social-stop" data-stop="1">
-                <div class="social-art" data-art="ss:social-trail"></div>
-                <p class="social-caption"><span class="social-chip">Strava</span>A great view from the climb</p>
-              </li>
-              <li class="social-stop" data-stop="2">
-                <div class="social-art" data-art="ss:social-friends"></div>
-                <p class="social-caption"><span class="social-chip">Offline</span>Fully engaged with friends</p>
-              </li>
-              <li class="social-stop" data-stop="3">
-                <div class="social-art" data-art="ss:social-wait"></div>
-                <p class="social-caption"><span class="social-chip">Dead time</span>Out comes Instagram</p>
-              </li>
-            </ol>
-            <ol class="social-dots" aria-hidden="true"><li></li><li></li><li></li><li></li></ol>
+            <div class="social-viewport" aria-hidden="true">
+              <ol class="social-track">
+              <li class="social-stop"><div class="social-art" data-art="ss:social-selfie"></div></li>
+              <li class="social-stop"><div class="social-art" data-art="ss:social-trail"></div></li>
+              <li class="social-stop"><div class="social-art" data-art="ss:social-group"></div></li>
+              <li class="social-stop"><div class="social-art" data-art="ss:social-scroll"></div></li>
+              <li class="social-stop" aria-hidden="true"><div class="social-art" data-art="ss:social-selfie"></div></li>
+              </ol>
+            </div>
+            <h1 id="station-4-heading" class="visually-hidden" tabindex="-1">Jack and social media</h1>
           </div>
         </section>
 
