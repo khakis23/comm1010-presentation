@@ -17,5 +17,8 @@
   {"name": "social-selfie", "style": "pana", "query": "moment to remember", "id": 2048, "slug": "moment-to-remember", "drop": ["background-complete", "background-simple", "pictures"], "viewBox": "28 66 445 417"},
   {"name": "social-trail", "style": "pana", "query": "internet on the go", "id": 1188, "slug": "internet-on-the-go", "drop": ["background-simple", "wifi-cloud"], "viewBox": "42 55 436 386"},
   {"name": "social-group", "style": "amico", "query": "group photo", "id": 10730, "slug": "group-photo", "drop": ["background-simple", "city", "bushes", "bush", "floor", "shadows", "speech-bubble"], "recolor": {"#BA68C8": "#FF725E"}, "viewBox": "101 56 336 394"},
-  {"name": "social-scroll", "style": "pana", "query": "texting", "id": 2660, "slug": "texting", "drop": ["background-simple", "background-complete", "speech-bubbles"], "viewBox": "12 150 476 293"}
+  {"name": "social-scroll", "style": "pana", "query": "texting", "id": 2660, "slug": "texting", "drop": ["background-simple", "background-complete", "speech-bubbles"], "viewBox": "12 150 476 293"},
+  {"name": "jack-fatigued", "style": "pana", "query": "feeling blue", "id": 2399, "slug": "feeling-blue", "drop": ["background-simple", "background-complete"], "viewBox": "21 139 459 335"},
+  {"name": "loop-scroll", "style": "pana", "query": "texting", "id": 2660, "slug": "texting", "drop": ["background-simple", "background-complete", "speech-bubbles", "character-1"], "viewBox": "234 176 270 270"},
+  {"name": "loop-morning", "style": "pana", "query": "writers block", "id": 9180, "slug": "writers-block", "drop": ["background-simple", "background-complete", "speech-bubble", "2ggvdetif", "notebook"], "viewBox": "40 92 404 390"}
 ]

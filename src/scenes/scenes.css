@@ -497,6 +497,102 @@
   animation: ss-sway 5s ease-in-out infinite alternate;
 }
 
+/* ---------- Jack fatigued and his fatigue loop ---------- */
+/* On arrival the room drifts from warm paper to a duller gray and a soft vignette comes in: the "low hum". */
+
+.scene--fatigued {
+  --paper: #FBF6F0;
+  --coral-soft: #FDE7E1;
+}
+
+.scene--fatigued[data-active] {
+  --paper: #EFEDEB;
+  --coral-soft: #EEDFDB;
+  --vignette: 0.55;
+}
+
+.scene--fatigued .scene-canvas { background: var(--paper); }
+
+.fatigued-art {
+  position: absolute;
+  inset: 10cqh 22cqw 6cqh;
+}
+
+.fatigued-art::before {
+  content: "";
+  position: absolute;
+  inset: 4% 14% 2%;
+  border-radius: 50%;
+  background: var(--coral-soft);
+}
+
+.scene .fatigued-art > svg {
+  position: relative;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.scene--fatigued[data-active] .fatigued-art { animation: fade-in 1.2s ease both; }
+
+.scene--fatigued :is([data-layer="character"], [data-layer^="character-"], [data-layer="plant"]) {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.scene--fatigued [data-storyset="jack-fatigued"] [data-layer="character"] { animation: ss-breathe 5s ease-in-out infinite; }
+.scene--fatigued [data-layer="plant"] { animation: ss-sway 6s ease-in-out infinite alternate; }
+
+/* The loop: a ring that turns slowly; each scene counter-turns so it always stays upright. */
+.loop-ring {
+  --size: 94cqh;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  inline-size: var(--size);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+}
+
+.loop-track {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.loop-node {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  inline-size: 35%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  transform: rotate(var(--a)) translateX(calc(var(--size) * 0.3)) rotate(calc(-1 * var(--a)));
+}
+
+.loop-face {
+  inline-size: 100%;
+  block-size: 100%;
+  display: grid;
+  place-items: center;
+  padding: 11%;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #FFFFFF;
+  box-shadow: 0 0 0 1.4cqh var(--coral-soft), 0 1.6cqh 3cqh rgb(80 60 60 / 0.1);
+}
+
+.scene .loop-face > svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.scene--loop[data-active] .loop-ring { animation: fade-in 1s ease both, loop-spin 40s linear infinite; }
+.scene--loop[data-active] .loop-face { animation: loop-unspin 40s linear infinite; }
+
+@keyframes loop-spin { to { rotate: 360deg; } }
+@keyframes loop-unspin { to { rotate: -360deg; } }
+
 /* ---------- Call to action ---------- */
 /* From here the slides are the focus, not a backdrop: words are allowed, but only the exact button labels and
    numbers people need. Every level slide shares one header (badge, name, points) and one color. */

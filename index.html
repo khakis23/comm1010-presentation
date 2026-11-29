@@ -113,6 +113,30 @@
           </div>
         </section>
 
+        <!-- [SECTION: JACK FATIGUED — simple] One drained Jack; the room slowly goes grayer. -->
+        <section id="station-24" class="station scene scene--fatigued" data-station="24" data-transition="slide" inert aria-labelledby="station-24-heading">
+          <div class="scene-canvas">
+            <div class="fatigued-art" data-art="ss:jack-fatigued"></div>
+            <h1 id="station-24-heading" class="visually-hidden" tabindex="-1">Jack is worn out</h1>
+          </div>
+        </section>
+
+        <!-- [SECTION: JACK'S FATIGUE LOOP] Run, scroll, unmotivated next morning, repeat: a slowly turning ring. -->
+        <section id="station-25" class="station scene scene--fatigued scene--loop" data-station="25" data-transition="slide" inert aria-labelledby="station-25-heading">
+          <div class="scene-canvas">
+            <div class="loop-ring" aria-hidden="true">
+              <svg class="loop-track" viewBox="-100 -100 200 200">
+                <defs><marker id="loop-arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#263238"/></marker></defs>
+                <g fill="none" stroke="#263238" stroke-width="2.4" stroke-linecap="round"><path d="M40.15 -44.59 A60 60 0 0 1 58.69 -12.47" marker-end="url(#loop-arrow)"/><path d="M18.54 57.06 A60 60 0 0 1 -18.54 57.06" marker-end="url(#loop-arrow)"/><path d="M-58.69 -12.47 A60 60 0 0 1 -40.15 -44.59" marker-end="url(#loop-arrow)"/></g>
+              </svg>
+                <div class="loop-node" style="--a: -90deg"><div class="loop-face" data-art="ss:jack-trail"></div></div>
+                <div class="loop-node" style="--a: 30deg"><div class="loop-face" data-art="ss:loop-scroll"></div></div>
+                <div class="loop-node" style="--a: 150deg"><div class="loop-face" data-art="ss:loop-morning"></div></div>
+            </div>
+            <h1 id="station-25-heading" class="visually-hidden" tabindex="-1">Run, scroll, repeat</h1>
+          </div>
+        </section>
+
         <!-- [CALL TO ACTION] Transition: one social app gets a lock. Friction, no words. -->
         <section id="station-19" class="station scene scene--cta-lock" data-station="19" data-transition="slide" data-mood="calm" inert aria-labelledby="station-19-heading">
           <div class="scene-canvas">
