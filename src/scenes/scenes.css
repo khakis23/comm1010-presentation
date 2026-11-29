@@ -730,7 +730,7 @@
 .cta-split-row .tap { white-space: nowrap; }
 .cta-split-row:last-child { font-size: 2.7cqh; }
 .cta-split-row .cta-app { inline-size: 3.2cqh; block-size: 3.2cqh; }
-.cta-os .cta-app + .cta-app { margin-inline-start: -0.6cqh; }
+.cta-os-sep { color: var(--muted); font-weight: 700; }
 
 .cta-steps--path li::before {
   inline-size: 4.4cqh;
