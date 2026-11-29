@@ -3,14 +3,14 @@
 
 export const INK = '#000';
 
-export const JACK = { skin: '#F6D2BA', hair: '#3B2A22', tee: '#2E3236', jeans: '#5B7FA6', shoes: '#FFFFFF' };
+export const JACK = { skin: '#F6D2BA', hair: '#3B2A22', tee: '#4A6FA5', pants: '#1E2427', jeans: '#5B7FA6', shoes: '#FFFFFF' };
 export const JILL = { skin: '#B97A50', hair: '#1B1B1B', top: '#F2A65A', pants: '#2E3236', shoes: '#FFFFFF' };
 export const PARTNER = { skin: '#EBC3A4', hair: '#7A3E2B', top: '#FFFFFF', jacket: '#C9A8E0', shoes: '#FFFFFF' };
 export const FRIEND_A = { skin: '#8D5A3B', top: '#9DC9B5', pants: '#2E3236' };
 export const FRIEND_B = { skin: '#F1C9A5', top: '#F2C46D', pants: '#2E3236' };
 export const STRANGER = { skin: '#D9A47E', top: '#B9BEC4', pants: '#5E6670' };
 
-const jackHead = { type: 'Pomp', options: { skinColor: JACK.skin, outlineColor: JACK.hair } };
+const jackHead = { type: 'ShortOne', options: { skinColor: JACK.skin, outlineColor: JACK.hair } };
 const jillHead = { type: 'LongHair', options: { skinColor: JILL.skin, outlineColor: JILL.hair } };
 const partnerHead = { type: 'BunTwo', options: { skinColor: PARTNER.skin, outlineColor: PARTNER.hair } };
 const jackPants = { skinColor: JACK.skin, pantsColor: JACK.jeans, shoesColor: JACK.shoes };
@@ -42,6 +42,93 @@ const thumb = (skin, x, y, r) => `<rect x="${x - 17}" y="${y - 40}" width="34" h
 
 /** Soft screen light on a face, in bust head coordinates. */
 const screenGlow = '<ellipse class="peep-glow" cx="528" cy="-60" rx="230" ry="250" fill="url(#peep-screen-glow)"/>';
+
+/** Raised waving arm spliced cleanly onto a standing torso at shoulder (sx, sy) and armpit (ax, ay). */
+function raisedWaveArm({
+  skin,
+  sleeve,
+  shoulder = [575, 198],
+  armpit = [572, 520],
+  elbow = [295, 480],
+  rolled = false,
+  cuffColor = sleeve,
+  patch = '',
+}) {
+  const [sx, sy] = shoulder;
+  const [ax, ay] = armpit;
+  const [ex, ey] = elbow;
+
+  // Continuous upper sleeve curving smoothly into the rounded bottom of the elbow.
+  const upperArm = `<g>`
+    + `<path d="M${sx},${sy} C${sx - 150},${sy + 10} ${ex - 95},${ey - 165} ${ex - 58},${ey + 16} `
+    + `C${ex - 48},${ey + 62} ${ex + 12},${ey + 64} ${ex + 48},${ey + 22} `
+    + `C${ex + 115},${ey - 18} ${ax - 88},${ay - 16} ${ax},${ay} Z" fill="${sleeve}"/>`
+    + `<path d="M${sx - 44},${sy + 4} C${sx - 165},${sy + 20} ${ex - 98},${ey - 168} ${ex - 58},${ey + 16} `
+    + `C${ex - 48},${ey + 62} ${ex + 12},${ey + 64} ${ex + 48},${ey + 22} `
+    + `C${ex + 115},${ey - 18} ${ax - 88},${ay - 16} ${ax - 12},${ay - 2}" `
+    + `fill="none" stroke="${INK}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>`
+    + `<path d="M${ex + 76},${ey - 76} Q${ex + 36},${ey - 44} ${ex + 14},${ey - 12}" `
+    + `fill="none" stroke="${INK}" stroke-width="10" stroke-linecap="round"/>`
+    + `</g>`;
+
+  const wxL = ex - 92;
+  const wxR = ex - 18;
+  const wy = ey - 265;
+
+  const forearmSleeve = rolled
+    ? `<path d="M${ex - 56},${ey + 14} C${ex - 72},${ey - 50} ${ex - 80},${ey - 102} ${ex - 80},${ey - 148} `
+      + `L${ex + 16},${ey - 160} C${ex + 30},${ey - 104} ${ex + 40},${ey - 54} ${ex + 44},${ey - 8} `
+      + `C${ex + 38},${ey + 48} ${ex - 42},${ey + 54} ${ex - 56},${ey + 14} Z" fill="${sleeve}"/>`
+      + `<path d="M${ex - 56},${ey + 14} C${ex - 72},${ey - 50} ${ex - 80},${ey - 102} ${ex - 80},${ey - 148}" `
+      + `fill="none" stroke="${INK}" stroke-width="16" stroke-linecap="round"/>`
+      + `<path d="M${ex + 44},${ey - 8} C${ex + 36},${ey - 58} ${ex + 26},${ey - 108} ${ex + 16},${ey - 160}" `
+      + `fill="none" stroke="${INK}" stroke-width="16" stroke-linecap="round"/>`
+      + `<path d="M${ex - 74},${ey - 152} L${wxL},${wy} L${wxR},${wy} L${ex + 10},${ey - 162} Z" fill="${skin}"/>`
+      + `<path d="M${ex - 74},${ey - 152} L${wxL},${wy} M${ex + 10},${ey - 162} L${wxR},${wy}" `
+      + `fill="none" stroke="${INK}" stroke-width="15" stroke-linecap="round"/>`
+      + `<g transform="translate(${ex - 32} ${ey - 158}) rotate(-8)">`
+      + `<rect x="-56" y="-20" width="112" height="38" rx="16" fill="${cuffColor}" stroke="${INK}" stroke-width="14"/>`
+      + `</g>`
+    : `<path d="M${ex - 56},${ey + 14} C${ex - 76},${ey - 68} ${ex - 86},${ey - 172} ${wxL},${wy} `
+      + `L${wxR},${wy} C${ex + 12},${ey - 168} ${ex + 38},${ey - 72} ${ex + 44},${ey - 8} `
+      + `C${ex + 38},${ey + 48} ${ex - 42},${ey + 54} ${ex - 56},${ey + 14} Z" fill="${sleeve}"/>`
+      + `<path d="M${ex - 56},${ey + 14} C${ex - 76},${ey - 68} ${ex - 86},${ey - 172} ${wxL},${wy}" `
+      + `fill="none" stroke="${INK}" stroke-width="16" stroke-linecap="round"/>`
+      + `<path d="M${ex + 44},${ey - 8} C${ex + 32},${ey - 84} ${ex + 12},${ey - 178} ${wxR},${wy}" `
+      + `fill="none" stroke="${INK}" stroke-width="16" stroke-linecap="round"/>`
+      + `<path d="M${wxL - 4},${wy - 2} Q${(wxL + wxR) / 2},${wy + 8} ${wxR + 4},${wy - 2} L${wxR + 6},${wy + 34} Q${(wxL + wxR) / 2},${wy + 44} ${wxL - 6},${wy + 34} Z" `
+      + `fill="${cuffColor}" stroke="${INK}" stroke-width="13" stroke-linejoin="round"/>`;
+
+  const hx = wxL - 2;
+  const hy = wy;
+  const hand = `<g transform="translate(${hx + 38} ${hy}) rotate(-12) translate(${-(hx + 38)} ${-hy})" fill="${skin}" stroke="${INK}" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">`
+    + `<path d="M${hx + 74},${hy + 4} C${hx + 116},${hy - 30} ${hx + 132},${hy - 78} ${hx + 112},${hy - 96} `
+    + `C${hx + 94},${hy - 110} ${hx + 76},${hy - 68} ${hx + 70},${hy - 72} `
+    + `C${hx + 78},${hy - 126} ${hx + 76},${hy - 186} ${hx + 58},${hy - 194} `
+    + `C${hx + 40},${hy - 202} ${hx + 36},${hy - 138} ${hx + 34},${hy - 90} `
+    + `C${hx + 34},${hy - 148} ${hx + 30},${hy - 210} ${hx + 12},${hy - 212} `
+    + `C${hx - 6},${hy - 214} ${hx - 6},${hy - 148} ${hx - 2},${hy - 88} `
+    + `C${hx - 14},${hy - 144} ${hx - 20},${hy - 194} ${hx - 38},${hy - 192} `
+    + `C${hx - 54},${hy - 190} ${hx - 48},${hy - 130} ${hx - 34},${hy - 74} `
+    + `C${hx - 50},${hy - 122} ${hx - 62},${hy - 158} ${hx - 76},${hy - 152} `
+    + `C${hx - 90},${hy - 146} ${hx - 78},${hy - 92} ${hx - 54},${hy - 38} `
+    + `C${hx - 44},${hy - 14} ${hx - 24},${hy + 4} ${hx},${hy + 4} Z"/>`
+    + `<path d="M${hx + 66},${hy - 42} Q${hx + 42},${hy - 66} ${hx + 22},${hy - 50}" fill="none" stroke-width="9"/>`
+    + `</g>`;
+
+  return patch
+    + upperArm
+    + `<g transform="translate(${ex} ${ey})"><g class="peep-wave"><g transform="translate(${-ex} ${-ey})">`
+    + forearmSleeve + hand
+    + `</g></g></g>`;
+}
+
+const JACK_MEET_PATCH = `<path d="M568,965 L625,1120 L615,1275 L500,1325 L508,1030 L542,965 Z" fill="#000"/>`
+  + `<path d="M552,515 Q566,745 572,980" fill="none" stroke="${INK}" stroke-width="16" stroke-linecap="round"/>`;
+const JILL_MEET_PATCH = `<path d="M512,1135 L588,1135 L568,1275 L476,1275 Z" fill="#000"/>`
+  + `<path d="M524,495 L558,495 L558,1095 L382,1136 C394,970 434,760 492,510 Z" fill="${JILL.top}"/>`
+  + `<path d="M382,1136 L556,1138 L558,1088 L382,1136 Z" fill="#000"/>`
+  + `<path d="M492,510 C434,760 394,970 382,1136 L556,1138 M528,720 Q530,900 534,1088" fill="none" stroke="${INK}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>`;
 
 const POINT_HAND = '1385,40 1660,40 1660,365 1470,365 1392,288';
 
@@ -89,7 +176,35 @@ export const POSES = {
     headFront: screenGlow,
   },
 
+  'jack-meet-wave': {
+    kind: 'standing', body: { type: 'ShirtColorTee', options: { skinColor: JACK.skin, topColor: JACK.tee, shoesColor: JACK.shoes } },
+    head: jackHead, faces: [{ type: 'Smile' }],
+    hide: ['240,170 500,170 550,480 544,530 538,960 544,1085 612,1190 540,1325 240,1325'],
+    front: raisedWaveArm({
+      skin: JACK.skin,
+      sleeve: JACK.tee,
+      shoulder: [575, 198],
+      armpit: [572, 520],
+      elbow: [295, 480],
+      patch: JACK_MEET_PATCH,
+    }),
+  },
+
   // ---------- Jill ----------
+  'jill-meet-wave': {
+    kind: 'standing', body: { type: 'EasingColorTee', options: { skinColor: JILL.skin, topColor: '#FFFFFF', jacketColor: JILL.top, shoesColor: JILL.shoes } },
+    head: jillHead, faces: [{ type: 'Smile' }],
+    hide: ['200,150 510,150 518,330 516,670 520,1080 582,1180 545,1275 405,1275 280,1170 280,745 200,745'],
+    front: raisedWaveArm({
+      skin: JILL.skin,
+      sleeve: JILL.top,
+      shoulder: [560, 200],
+      armpit: [555, 510],
+      elbow: [290, 480],
+      rolled: true,
+      patch: JILL_MEET_PATCH,
+    }),
+  },
   'jill-wave': {
     kind: 'standing', body: { type: 'Dancer', options: { skinColor: JILL.skin, topColor: JILL.top, pantsColor: JILL.pants, shoesColor: JILL.shoes } },
     head: jillHead, faces: [{ type: 'Smile' }, { type: 'BigSmile' }],

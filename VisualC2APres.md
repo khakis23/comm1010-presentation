@@ -30,9 +30,9 @@ Show a moving slide: Jack is talking in the center of the screen the the backgro
 
 
 [SECTION: GOOD MORNING]
-This morning, I’d like to talk to you about social media—Instagram, Facebook, Snapchat, TikTok, even YouTube—and how it has silently hijacked our mental capacity and left us exhausted without us even noticing. Today, I am going to ask you to take back control from these predatory companies in just a few minutes. To show you why, let me introduce you to two completely normal people just like us: Jack and Jill.
+This morning, I’d like to talk to you about social media—Instagram, Facebook, Snapchat, TikTok, even YouTube—and how it has silently hijacked our mental capacity and left us exhausted without us even noticing. Today, I am going to ask you to take back control from these predatory companies ~~in just a few minutes~~. To show you why, let me introduce you to two completely normal people just like us: Jack and Jill.
 [SECTION: MEET JACK & JILL (waiving animation)]
-On paper, they’re both doing everything right. Both are full-time students, have solid jobs, and big aspirations, yet one small difference sets them completely apart. 
+On paper, they’re both doing everything right. Both are full-time students, have part-time jobs, and big aspirations, yet one small difference sets them completely apart. 
 
 ## Before
 
