@@ -293,6 +293,168 @@
   62% { transform: rotate(8deg); }
 }
 
+/* ---------- 3 · Jack intro (Storyset "Pana" scenes, characters kept) ---------- */
+/* Three moments from the script, revealed as the speaker lists them. Jack is the coral-shirt guy in each. */
+
+.scene--jack-intro {
+  --coral: #F26B5B;
+  --coral-soft: #FDE7E1;
+  --paper: #FBF6F0;
+}
+
+.scene--jack-intro .scene-canvas {
+  display: grid;
+  grid-template-rows: auto auto;
+  align-content: center;
+  gap: 6cqh;
+  padding: 4cqh 6cqw 6cqh;
+  background:
+    radial-gradient(60% 50% at 50% 0%, #FFFFFF 0%, transparent 70%),
+    var(--paper);
+}
+
+.intro-title {
+  justify-self: center;
+  margin: 0;
+  font-family: "Caveat", cursive;
+  font-size: 13cqh;
+  font-weight: 700;
+  line-height: 0.9;
+  color: var(--ss-ink);
+}
+
+/* A hand-drawn coral underline that draws itself in. */
+.intro-title::after {
+  content: "";
+  display: block;
+  block-size: 1.1cqh;
+  margin-block-start: 0.6cqh;
+  border-radius: 1cqh;
+  background: var(--coral);
+  transform-origin: left center;
+}
+
+.intro-panels {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3.2cqw;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.intro-panel {
+  display: grid;
+  align-content: start;
+  gap: 2.6cqh;
+}
+
+.intro-art {
+  position: relative;
+  display: grid;
+  place-items: end center;
+  aspect-ratio: 1 / 0.92;
+  padding: 3.5cqh 2cqw 4cqh;
+  border-radius: 3.2cqh;
+  background: #FFFFFF;
+  box-shadow: 0 0.4cqh 0 rgb(38 50 56 / 0.06), 0 2cqh 4cqh rgb(120 70 50 / 0.08);
+  overflow: hidden;
+}
+
+/* Soft coral sun behind each moment, so the cards feel lit rather than blank. */
+.intro-art::before {
+  content: "";
+  position: absolute;
+  inset: 14% 18% 18%;
+  border-radius: 50%;
+  background: var(--coral-soft);
+}
+
+.scene .intro-art > svg {
+  position: relative;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.intro-caption {
+  margin: 0;
+  text-align: center;
+  font-size: 3.6cqh;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--ss-ink);
+}
+
+.intro-caption::before {
+  content: "";
+  display: inline-block;
+  inline-size: 1.3cqh;
+  aspect-ratio: 1;
+  margin-inline-end: 1.2cqh;
+  border-radius: 50%;
+  background: var(--coral);
+  vertical-align: 0.3cqh;
+}
+
+/* Entrance: title and underline, then each panel as the speaker names it. */
+.scene--jack-intro[data-active] .intro-title { animation: rise-in 0.8s var(--ease-out) both; }
+.scene--jack-intro[data-active] .intro-title::after { animation: underline-draw 0.7s var(--ease-out) 0.5s both; }
+.scene--jack-intro[data-active] .intro-panel {
+  animation: rise-in 0.9s var(--ease-out) both;
+  animation-delay: calc(0.9s + var(--i) * 0.8s);
+}
+
+@keyframes underline-draw {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* Storyset-style layer motion, kept small: people breathe, the runner strides, plants sway. */
+.scene--jack-intro :is([data-layer="character"], [data-layer="characters"], [data-layer="plant"], [data-layer="plants"], [data-layer="background-complete"]) {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.scene--jack-intro [data-storyset="jack-homework"] [data-layer="character"] {
+  animation: ss-breathe 3.6s ease-in-out infinite;
+}
+
+.scene--jack-intro [data-storyset="jack-trail"] [data-layer="character"] {
+  animation: ss-stride 0.8s ease-in-out infinite;
+}
+
+.scene--jack-intro [data-storyset="jack-trail"] [data-layer="background-complete"] {
+  animation: ss-drift 9s ease-in-out infinite alternate;
+}
+
+.scene--jack-intro [data-storyset="jack-hug"] [data-layer="characters"] {
+  animation: ss-sway 4.5s ease-in-out infinite alternate;
+}
+
+.scene--jack-intro :is([data-layer="plant"], [data-layer="plants"]) {
+  animation: ss-sway 5s ease-in-out infinite alternate;
+}
+
+@keyframes ss-breathe {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(1.012); }
+}
+
+@keyframes ss-stride {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3.5%); }
+}
+
+@keyframes ss-drift {
+  from { transform: translateX(2%); }
+  to { transform: translateX(-2%); }
+}
+
+@keyframes ss-sway {
+  from { transform: rotate(-1.2deg); }
+  to { transform: rotate(1.2deg); }
+}
+
 /* ---------- Reduced motion ---------- */
 
 @media (prefers-reduced-motion: reduce) {

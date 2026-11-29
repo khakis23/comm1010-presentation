@@ -9,5 +9,8 @@
   {"name": "date-night", "query": "date", "id": 6220, "slug": "night-date", "drop": ["background-simple", "character-1", "character-2"], "viewBox": "70 48 598 402"},
   {"name": "hearts", "query": "hug", "id": 1856, "slug": "in-love", "drop": ["background-simple", "characters"], "viewBox": "100 88 285 340"},
   {"name": "food-stand", "query": "street", "id": 1752, "slug": "street-food", "drop": ["character"], "viewBox": "36 58 422 376"},
-  {"name": "queue", "query": "queue", "id": 1316, "slug": "queue", "drop": ["background-simple", "character-1", "character-2", "character-3", "character-4"], "viewBox": "32 250 430 166"}
+  {"name": "queue", "query": "queue", "id": 1316, "slug": "queue", "drop": ["background-simple", "character-1", "character-2", "character-3", "character-4"], "viewBox": "32 250 430 166"},
+  {"name": "jack-homework", "style": "pana", "query": "programming", "id": 2129, "slug": "programming", "drop": ["background-complete", "background-simple", "screens"], "viewBox": "13 110 466 368"},
+  {"name": "jack-trail", "style": "pana", "query": "jogging", "id": 1254, "slug": "jogging", "drop": ["background-simple", "dog"], "viewBox": "28 38 437 410"},
+  {"name": "jack-hug", "style": "pana", "query": "in love", "id": 1702, "slug": "in-love", "drop": ["background-complete", "background-simple", "heart", "hearts"], "viewBox": "28 120 451 346"}
 ]
