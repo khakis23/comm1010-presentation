@@ -1,0 +1,13 @@
+[
+  {"name": "skyline", "query": "city", "id": 12122, "slug": "city-skyline", "drop": ["background-simple"], "viewBox": "15 18 718 440"},
+  {"name": "park-walk", "query": "park", "id": 838, "slug": "passing-by", "drop": ["background-simple", "character-1", "character-2", "character-3", "character-4"], "viewBox": "18 76 460 368"},
+  {"name": "study-room", "query": "waiting", "id": 9202, "slug": "writing-room", "drop": ["background-simple"], "viewBox": "6 8 489 445"},
+  {"name": "studying", "query": "studying", "id": 2370, "slug": "studying", "drop": ["background-simple", "character"], "viewBox": "62 45 375 338"},
+  {"name": "trail-hike", "query": "hiking", "id": 4379, "slug": "hiking", "drop": ["background-simple", "character", "character-2"], "viewBox": "20 50 458 406"},
+  {"name": "mountains", "query": "mountain", "id": 10379, "slug": "mountain-bike", "drop": ["background-simple", "character"], "viewBox": "0 50 490 445"},
+  {"name": "run-city", "query": "running", "id": 9139, "slug": "running", "drop": ["background-simple", "character"], "viewBox": "4 48 488 418"},
+  {"name": "date-night", "query": "date", "id": 6220, "slug": "night-date", "drop": ["background-simple", "character-1", "character-2"], "viewBox": "70 48 598 402"},
+  {"name": "hearts", "query": "hug", "id": 1856, "slug": "in-love", "drop": ["background-simple", "characters"], "viewBox": "100 88 285 340"},
+  {"name": "food-stand", "query": "street", "id": 1752, "slug": "street-food", "drop": ["character"], "viewBox": "36 58 422 376"},
+  {"name": "queue", "query": "queue", "id": 1316, "slug": "queue", "drop": ["background-simple", "character-1", "character-2", "character-3", "character-4"], "viewBox": "32 250 430 166"}
+]

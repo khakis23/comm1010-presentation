@@ -4,13 +4,13 @@ Vite builds three independent HTML entry points with shared wireframe styles and
 
 | Route | Responsibilities |
 | --- | --- |
-| `index.html` | A CSS 3D camera, five stations, keyboard controls, interactive widgets, QR, and live voting telemetry |
+| `index.html` | A CSS 3D camera, illustrated scene stations, keyboard controls, interactive widgets, QR, and live voting telemetry |
 | `clicker.html` | Paired remote navigation, station readback, haptic taps, speech timer, and board commands |
 | `vote.html` | Audience action steppers, ballot scoring, submission, and confirmation |
 
 ## Spatial stage
 
-`src/spatial-camera.js` places all five stations inside `#stage-world` and applies the inverse station pose to the world to move the camera. The viewport clips the world, and the active station's heading receives focus on a navigation command. Inactive stations are inert. The camera respects reduced motion and only advances or reverses one station per command.
+`src/spatial-camera.js` places all stations inside `#stage-world` and applies the inverse station pose to the world to move the camera. The viewport clips the world, and the active station's heading receives focus on a navigation command. Inactive stations are inert. The camera respects reduced motion and only advances or reverses one station per command. A station with `data-beats="N"` consumes N extra commands as beats first; it receives `station:enter`, `station:beat` and `station:leave` events and exposes the current beat as `data-beat`. Moving back into a station lands on its last beat.
 
 ## Ballots and rounds
 

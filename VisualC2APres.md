@@ -10,17 +10,37 @@ Write `[TRANSITION: <name>]` in this file (maps to `data-transition="<name>"` on
 
 ---
 
+# Character and Section Descriptions
+
+## Jack
+White male, college-aged, casual, normal, fun yet can be professional.
+
+## Jill
+Darker skin-toned (half Mexican or something similar) female, college, aged, causal, normal, fun yet can be professional. 
+
+## SECTION Jack Intro
+Show 3 side-by-side scenes of Jack doing his homework, trail running, and hugging his girlfriend.
+
+## SECTION Jack Social Media
+Show a moving slide: Jack is talking in the center of the screen the the background is rolling. There are 3 stops jack makes. The fist one, he takes a date night selfie with his girlfriend. The second one transitions into hime trail running and stopping to take a pretty outdoor picture. The final one, show jack walking up to his friends handing out talking, then he walks over to a line and immediately grabs his phone and starts looking at it.
+
+---
+
 ## Introduction 
 
-This morning, I’d like to talk to you about social media—Instagram, Facebook, Snapchat, TikTok, even YouTube—and how it has silently hijacked our mental capacity and left us exhausted without us even noticing. Today, I am going to ask you to take back control from these predatory companies in just a few minutes. To show you why, let me introduce you to two completely normal people just like us: Jack and Jill.
 
-On paper, they’re both doing everything right. Both are full-time students, have solid jobs, and big aspirations, yet one small difference sets them completely apart.
+[SECTION: GOOD MORNING]
+This morning, I’d like to talk to you about social media—Instagram, Facebook, Snapchat, TikTok, even YouTube—and how it has silently hijacked our mental capacity and left us exhausted without us even noticing. Today, I am going to ask you to take back control from these predatory companies in just a few minutes. To show you why, let me introduce you to two completely normal people just like us: Jack and Jill.
+[SECTION: MEET JACK & JILL (waiving animation)]
+On paper, they’re both doing everything right. Both are full-time students, have solid jobs, and big aspirations, yet one small difference sets them completely apart. 
 
 ## Before
 
 ### Jack
+[SECTION: JACK INTRO]
 Let’s talk about Jack first. As a STEM student, an avid trail runner, and someone living with his long-term partner, Jack lives a balanced, typical life. He has a solid circle of close friends, and his family doesn’t live too far away. 
 
+[SECTION: JACK SOCIAL MEDIA]
 Like most of us, Jack uses social media normally—nobody would look at him and call him addicted to his phone. He and his partner often share photos together on Instagram after big events or fun dates. After a long trail run or hike, Jack always posts his activity on Strava—often with a great view from the climb. He’s fully engaged when hanging out with friends, only pulling out Instagram or Facebook in dead time, like waiting in line for a burrito. After a long day of classes and a shift at work, he often plops down on the couch to doomscroll Reels or TikTok.
 
 Lately, though, Jack has been carrying a low hum of anxiety and mental fatigue he can’t quite explain. He blames his schedule—extra hours at work, upcoming finals, and stress over AI shaking up his future career. So he goes for a long run to try to reset, and spends his evening on the couch scrolling to decompress. Yet the next morning, he still lacks motivation and feels scattered and restless. He thinks about texting a buddy to hang out—maybe that’ll help him reset—but he hesitates because they haven’t talked in a while and that friend has been posting nonstop about a new group of friends. Jack feels small and alone, even though nothing in his life is broken; he’s completely normal.

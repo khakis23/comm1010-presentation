@@ -6,6 +6,7 @@ import {
   invertMatrix,
   multiplyMatrices,
   resolveStationStep,
+  stepBeat,
   stepMatrix,
   toCssMatrix3d,
 } from '../src/spatial-camera.js';
@@ -61,4 +62,20 @@ test('station overrides preserve valid zeroes and fall back for invalid transiti
   assert.deepEqual(resolveStationStep({ transition: 'constructor', dx: '', scale: '0', duration: '-1' }, 1), slide);
   assert.deepEqual(resolveStationStep({ transition: ' CUT ', dx: '0' }, 1), { ...TRANSITIONS.cut, dx: 0 });
   assert.equal(resolveStationStep({ dy: '0.5' }, 0).dy, 0.5);
+});
+
+test('beats advance inside a station before the camera moves', () => {
+  const beats = [0, 2, 0];
+  const of = (i) => beats[i];
+  let state = { station: 0, beat: 0 };
+  const forward = [];
+  for (let i = 0; i < 5; i += 1) {
+    state = stepBeat(state, 1, of, beats.length);
+    forward.push([state.station, state.beat, state.moved]);
+  }
+  assert.deepEqual(forward, [[1, 0, true], [1, 1, false], [1, 2, false], [2, 0, true], [2, 0, false]]);
+  assert.equal(stepBeat({ station: 2, beat: 0 }, 1, of, 3).blocked, true);
+  assert.deepEqual(stepBeat({ station: 2, beat: 0 }, -1, of, 3), { station: 1, beat: 2, moved: true });
+  assert.deepEqual(stepBeat({ station: 1, beat: 1 }, -1, of, 3), { station: 1, beat: 0, moved: false });
+  assert.equal(stepBeat({ station: 0, beat: 0 }, -1, of, 3).blocked, true);
 });

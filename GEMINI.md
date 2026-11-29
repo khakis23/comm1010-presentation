@@ -6,11 +6,15 @@ Own the visual treatment, type, palette, motion, imagery and narrative of the CO
 
 - `#presenter-lobby` holds the Start button, clicker QR and connection states. `#emergency-controls` holds the pairing link, station navigation, simulation, reset and animation controls. Preserve the paired clicker QR's white margin.
 - `#stage-viewport` fills the viewport and provides perspective. `#stage-world` contains `#station-1` through `#station-15`, each marked with `data-station`. Style station interiors, leaving the world and station transforms under camera control. The active station has `data-active`. The other stations use `inert`.
-- `#flynn-effect` holds the cognitive metric. `#memory-experiment[data-state]` switches between `baseline` and `decayed`. Add `data-memory-card` to each example item and `data-decays` to the items hidden by the simulation.
+- `#memory-experiment[data-state]` switches between `baseline` and `decayed`. Add `data-memory-card` to each example item and `data-decays` to the items hidden by the simulation.
 - `#lifespan-hours` and `#lifespan-result` form the attention calculator. `#friction-protocol[data-state]` switches between `default` and `shielded`.
 - `#action-hub[data-goal]` switches between `pending` and `achieved`. `#action-instructions` holds the QR and voting link. `#action-telemetry` holds the tally, goal progress, and action breakdown. Preserve the QR's full white margin and the plain voting link.
 
 Station headings are shared with the clicker. Keep the heading IDs, focus behavior, reduced-motion support, and live feedback. Keep the viewport and world transforms on their existing elements so all stations retain their relative positions.
+
+## Scene stations
+
+Station 1 (Good morning) is an illustrated scene in `src/scenes/`; the Jack and Jill scenes are not built yet. People are Open Peeps composed by `npm run peeps` from `tools/peeps/cast.mjs`; scenery is Storyset Bro, rebuilt with people removed by `npm run storyset` from `tools/storyset.json`. Storyset colors map to `--ss-accent`, `--ss-ink`, `--ss-paper` and `--ss-gray`, and each scene's `data-mood` (`calm`, `uneasy`, `stress`) shifts the palette. A station with `data-beats="N"` advances through N extra beats before the camera moves.
 
 ## Mobile routes
 

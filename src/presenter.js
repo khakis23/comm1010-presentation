@@ -1,13 +1,12 @@
 import { ACTIONS, ACTION_NAMES, GOAL, SIMULATION_STEPS, SIMULATION_TARGET } from './ballots.js';
-import jackCouchSvg from './assets/jack-couch.svg?raw';
 import { createPresenterMode } from './presenter-mode.js';
+import { mountScenes, trimFigures } from './scenes/index.js';
 import { drawQr } from './qr.js';
 import { createSpatialCamera } from './spatial-camera.js';
 import { createSync } from './sync.js';
 
 const get = (id) => document.getElementById(id);
-const jackScene = get('jack-couch-scene');
-if (jackScene) jackScene.innerHTML = jackCouchSvg;
+mountScenes(document);
 const viewport = get('stage-viewport');
 const start = get('start-presentation');
 const previous = get('stage-prev');
@@ -18,7 +17,7 @@ const reset = get('board-reset');
 const shortcuts = get('single-key-shortcuts');
 const board = createSync({ role: 'presenter' });
 const camera = createSpatialCamera(viewport, (station) => {
-  text('station-position', `Station ${station.index} / ${station.total}`);
+  text('station-position', `Station ${station.index} / ${station.total}${station.beats ? ` · beat ${station.beat} / ${station.beats}` : ''}`);
   previous.disabled = station.index === 1;
   next.disabled = station.index === station.total;
   board.setStation(station);
@@ -27,7 +26,10 @@ const presentation = createPresenterMode({
   lobby: get('presenter-lobby'),
   stage: viewport,
   start,
-  focusStation: camera.focus,
+  focusStation: () => {
+    trimFigures(document);
+    camera.focus();
+  },
   onFullscreenUnavailable: () => announceStatus('Browser fullscreen is unavailable.'),
 });
 let simulation;
@@ -190,13 +192,11 @@ previous.addEventListener('click', camera.prev);
 next.addEventListener('click', camera.next);
 start.addEventListener('click', () => presentation.enter({ fullscreen: true }));
 get('exit-presentation').addEventListener('click', presentation.leave);
-if (jackScene) {
-  pauseAnimation.disabled = false;
-  pauseAnimation.addEventListener('click', () => {
-    const paused = jackScene.toggleAttribute('data-paused');
-    pauseAnimation.setAttribute('aria-pressed', String(paused));
-  });
-}
+pauseAnimation.disabled = false;
+pauseAnimation.addEventListener('click', () => {
+  const paused = get('stage-world').toggleAttribute('data-paused');
+  pauseAnimation.setAttribute('aria-pressed', String(paused));
+});
 simulate.addEventListener('click', startSimulation);
 reset.addEventListener('click', resetBoard);
 shortcuts.addEventListener('change', () => {

@@ -142,6 +142,11 @@ button {
   margin-block-start: 0.75rem;
 }
 
+.lobby-credits {
+  margin-block: 1rem 0;
+  font-size: 0.75rem;
+}
+
 #presenter-status {
   margin-block: 0;
 }

@@ -1,0 +1,243 @@
+/* Scene stations: Open Peeps characters on Storyset Bro scenery. Only station 1 (Good morning) exists so far.
+   Every scene draws inside a 16:9 .scene-canvas (a size container), so cqw/cqh units scale with the projector.
+   Mood colors are registered properties so a station can drift from calm to stressed smoothly. */
+
+@property --paper { syntax: '<color>'; inherits: true; initial-value: #FBF7EF; }
+@property --sky-top { syntax: '<color>'; inherits: true; initial-value: #FCE6CF; }
+@property --ground { syntax: '<color>'; inherits: true; initial-value: #E9E2D3; }
+@property --ss-accent { syntax: '<color>'; inherits: true; initial-value: #A9D5BC; }
+@property --ss-gray { syntax: '<color>'; inherits: true; initial-value: #C7CDD0; }
+@property --ss-paper { syntax: '<color>'; inherits: true; initial-value: #FFFFFF; }
+@property --vignette { syntax: '<number>'; inherits: true; initial-value: 0; }
+
+.scene {
+  --ink: #1E2427;
+  --ss-ink: #263238;
+  --sun: #FFC46B;
+  --card: #FFFFFF;
+  --heart: #F08A8A;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-walk: cubic-bezier(0.45, 0.05, 0.4, 1);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Nunito", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  transition:
+    --paper 2.8s ease, --sky-top 2.8s ease, --ground 2.8s ease, --ss-accent 2.8s ease,
+    --ss-gray 2.8s ease, --ss-paper 2.8s ease, --vignette 2.8s ease, opacity 550ms ease;
+}
+
+.station.scene[data-active] {
+  overflow: hidden;
+}
+
+.scene[data-mood="uneasy"] {
+  --paper: #F3F1EF;
+  --sky-top: #E6E1E3;
+  --ground: #E0DCD8;
+  --ss-accent: #B6C4BD;
+  --ss-gray: #B9BEC4;
+  --vignette: 0.45;
+}
+
+.scene[data-mood="stress"] {
+  --paper: #E8E6EE;
+  --sky-top: #CFCDDC;
+  --ground: #D6D3DE;
+  --ss-accent: #ABA7C6;
+  --ss-gray: #A3A7B4;
+  --ss-paper: #F4F3F8;
+  --vignette: 1;
+}
+
+.scene-canvas {
+  position: relative;
+  inline-size: min(100%, calc(100dvh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  container-type: size;
+  isolation: isolate;
+}
+
+.scene-canvas::after {
+  content: "";
+  position: absolute;
+  inset: -2cqh -2cqw;
+  z-index: 30;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 55%, transparent 45%, rgb(52 48 82 / 0.22) 100%);
+  opacity: var(--vignette);
+}
+
+.scene [data-art] > svg {
+  display: block;
+  block-size: 100%;
+  inline-size: auto;
+  max-inline-size: none;
+  overflow: visible;
+}
+
+/* Alternate faces are hidden until a scene animates them. */
+.scene .peep-face:not([data-face="0"]) {
+  opacity: 0;
+}
+
+/* Pause everything that is not on screen, and on request. */
+.station:not([data-active]) .scene-canvas *,
+#stage-world[data-paused] .scene-canvas * {
+  animation-play-state: paused !important;
+}
+
+/* ---------- Shared motion ---------- */
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(5cqh) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(1.012); }
+}
+
+@keyframes head-idle {
+  0%, 100% { transform: rotate(0deg); }
+  35% { transform: rotate(-2.2deg); }
+  70% { transform: rotate(1.4deg); }
+}
+
+@keyframes drift {
+  from { transform: translateX(-14px); }
+  to { transform: translateX(14px); }
+}
+
+@keyframes wave {
+  0%, 56%, 100% { transform: rotate(0deg); }
+  8% { transform: rotate(-16deg); }
+  16% { transform: rotate(12deg); }
+  24% { transform: rotate(-16deg); }
+  32% { transform: rotate(12deg); }
+  42% { transform: rotate(-6deg); }
+}
+
+@keyframes face-a {
+  0%, 49.9% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@keyframes face-b {
+  0%, 49.9% { opacity: 0; }
+  50%, 100% { opacity: 1; }
+}
+
+/* Storyset's rock floors are solid ink; soften them so people stay the focus. */
+.scene :is([data-storyset="mountains"], [data-storyset="trail-hike"]) [data-layer="floor"] {
+  --ss-ink: #8A979E;
+  --ss-gray: #D7DCDF;
+}
+
+.scene [data-layer="clouds"] {
+  animation: drift 26s ease-in-out infinite alternate;
+}
+
+/* ---------- 1 · Good morning ---------- */
+
+.morning-sky {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, var(--sky-top), var(--paper) 72%);
+}
+
+.morning-sun {
+  position: absolute;
+  left: 63%;
+  top: 14%;
+  inline-size: 22cqh;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--sun) 0 52%, color-mix(in srgb, var(--sun) 35%, transparent) 53%, transparent 70%);
+}
+
+.scene--morning[data-active] .morning-sun {
+  animation: sun-rise 7s var(--ease-out) both;
+}
+
+@keyframes sun-rise {
+  from { transform: translateY(28cqh); opacity: 0.2; }
+  to { transform: none; opacity: 1; }
+}
+
+.morning-city {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  block-size: 82cqh;
+  transform: translateX(-50%);
+}
+
+.scene--morning[data-active] .morning-city {
+  animation: city-settle 1.6s var(--ease-out) both;
+}
+
+@keyframes city-settle {
+  from { transform: translate(-50%, 4cqh); opacity: 0; }
+  to { transform: translate(-50%, 0); opacity: 1; }
+}
+
+.morning-pings {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ping {
+  position: absolute;
+  left: calc(var(--x) * 1%);
+  top: calc(var(--y) * 1%);
+  display: grid;
+  place-items: center;
+  inline-size: 4.6cqh;
+  aspect-ratio: 1;
+  border: 0.32cqh solid var(--ss-ink);
+  border-radius: 1.3cqh;
+  background: var(--ss-paper);
+  color: var(--ss-ink);
+  opacity: 0;
+  animation: ping-float 13s ease-in-out infinite;
+  animation-delay: var(--d);
+}
+
+.ping svg {
+  inline-size: 62%;
+  block-size: 62%;
+}
+
+.ping[data-glyph="heart"] { color: #E26D6D; }
+
+@keyframes ping-float {
+  0% { opacity: 0; transform: translateY(2cqh) scale(0.6); }
+  6% { opacity: 1; transform: translateY(0) scale(1); }
+  38% { opacity: 0.9; transform: translateY(-9cqh) scale(0.96); }
+  48%, 100% { opacity: 0; transform: translateY(-12cqh) scale(0.9); }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .scene,
+  .scene-canvas *,
+  .scene-canvas *::before,
+  .scene-canvas *::after {
+    animation: none !important;
+    transition-duration: 0ms !important;
+  }
+
+  .ping { opacity: 0.85; }
+}

@@ -137,6 +137,19 @@ export function resolveStationStep(dataset, index) {
   };
 }
 
+/**
+ * Advance through a station's beats before moving the camera. A station with data-beats="3"
+ * has beats 0..3. Moving back into a station lands on its last beat so its final state shows.
+ */
+export function stepBeat({ station, beat }, delta, beatsOf, total) {
+  const last = beatsOf(station);
+  if (delta > 0 && beat < last) return { station, beat: beat + 1, moved: false };
+  if (delta < 0 && beat > 0) return { station, beat: beat - 1, moved: false };
+  const next = station + Math.sign(delta);
+  if (next < 0 || next >= total) return { station, beat, moved: false, blocked: true };
+  return { station: next, beat: delta > 0 ? 0 : beatsOf(next), moved: true };
+}
+
 export function createSpatialCamera(viewport, onStationChange) {
   const world = viewport?.querySelector('#stage-world');
   const elements = world?.querySelectorAll('[data-station]');
@@ -146,12 +159,14 @@ export function createSpatialCamera(viewport, onStationChange) {
     const label = labelId ? element.ownerDocument.getElementById(labelId) : null;
     const heading = (element.contains(label) ? label : element.querySelector('h1, h2, h3, h4, h5, h6')) ?? element;
     if (!heading.hasAttribute('tabindex')) heading.tabIndex = -1;
-    return { element, heading, step: resolveStationStep(element.dataset, index) };
+    const beats = Math.max(0, Math.floor(Number(element.dataset.beats) || 0));
+    return { element, heading, beats, step: resolveStationStep(element.dataset, index) };
   });
   const startParam = Number(new URLSearchParams(globalThis.location?.search).get('station'));
   const hasStationLink = Number.isInteger(startParam) && startParam >= 1 && startParam <= stations.length;
   const initialIndex = hasStationLink ? startParam - 1 : 0;
   let active = initialIndex;
+  let beat = 0;
   let maxVisited = initialIndex;
   let matrices = [];
   let width;
@@ -164,6 +179,14 @@ export function createSpatialCamera(viewport, onStationChange) {
       element.toggleAttribute('data-active', isActive);
       element.dataset.visit = isActive ? 'active' : index <= maxVisited ? 'past' : 'future';
     });
+  }
+
+  function setBeat(direction, entered) {
+    const { element } = stations[active];
+    element.dataset.beat = String(beat);
+    const detail = { beat, beats: stations[active].beats, direction };
+    if (entered) element.dispatchEvent(new CustomEvent('station:enter', { detail }));
+    element.dispatchEvent(new CustomEvent('station:beat', { detail }));
   }
 
   function applyTransitionTiming(duration, ease) {
@@ -203,23 +226,40 @@ export function createSpatialCamera(viewport, onStationChange) {
     const { element, heading } = stations[active];
     const title = (heading === element ? element.getAttribute('aria-label') : heading.textContent)?.trim();
     if (focus) heading.focus({ preventScroll: true });
-    onStationChange({ index: active + 1, total: stations.length, title: title || `Station ${active + 1}` });
+    onStationChange({
+      index: active + 1,
+      total: stations.length,
+      title: title || `Station ${active + 1}`,
+      beat,
+      beats: stations[active].beats,
+    });
   }
 
   function move(delta) {
-    const next = active + delta;
-    if (next < 0 || next >= stations.length) return;
+    const result = stepBeat({ station: active, beat }, delta, (i) => stations[i].beats, stations.length);
+    if (result.blocked) return;
+    if (!result.moved) {
+      beat = result.beat;
+      setBeat(delta, false);
+      announce(false);
+      return;
+    }
+    const next = result.station;
     const timingStep = delta > 0 ? stations[next].step : stations[active].step;
     applyTransitionTiming(timingStep.duration, timingStep.ease);
 
+    stations[active].element.dispatchEvent(new CustomEvent('station:leave'));
     active = next;
+    beat = result.beat;
     maxVisited = Math.max(active, maxVisited);
     syncStationStates();
     aim();
+    setBeat(delta, true);
     announce(!viewport.inert);
   }
 
   syncStationStates();
+  stations.forEach(({ element }) => { element.dataset.beat = '0'; });
   layout(viewport.clientWidth || 1280, viewport.clientHeight || 720);
   world.setAttribute('data-ready', '');
   function resize() {
@@ -234,6 +274,8 @@ export function createSpatialCamera(viewport, onStationChange) {
   if (typeof ResizeObserver === 'function') new ResizeObserver(resize).observe(viewport);
   else window.addEventListener('resize', resize);
   announce(false);
+  // Let scene scripts attach their listeners before the first station announces itself.
+  queueMicrotask(() => setBeat(0, true));
 
   return {
     hasStationLink,
