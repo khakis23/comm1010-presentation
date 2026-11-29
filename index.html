@@ -113,10 +113,24 @@
           </div>
         </section>
 
-        <!-- [CALL TO ACTION] Transition: Jack hits pause on the feed. No text. -->
-        <section id="station-19" class="station scene scene--cta-pause" data-station="19" data-transition="slide" data-mood="calm" inert aria-labelledby="station-19-heading">
+        <!-- [CALL TO ACTION] Transition: one social app gets a lock. Friction, no words. -->
+        <section id="station-19" class="station scene scene--cta-lock" data-station="19" data-transition="slide" data-mood="calm" inert aria-labelledby="station-19-heading">
           <div class="scene-canvas">
-            <div class="pause-art" data-art="ss:cta-pause"></div>
+            <div class="lock-stage" aria-hidden="true">
+              <svg class="lock-app" viewBox="0 0 200 200">
+                <rect x="10" y="10" width="180" height="180" rx="46" fill="#FF725E"/>
+                <rect x="50" y="64" width="100" height="78" rx="20" fill="none" stroke="#FFFFFF" stroke-width="10"/>
+                <path d="M78 64 L86 50 H114 L122 64" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round"/>
+                <circle cx="100" cy="103" r="20" fill="none" stroke="#FFFFFF" stroke-width="10"/>
+              </svg>
+              <svg class="lock-badge" viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="56" fill="#263238"/>
+                <path d="M42 54 V44 a18 18 0 0 1 36 0 V54" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"/>
+                <rect x="34" y="52" width="52" height="40" rx="9" fill="#FFFFFF"/>
+                <circle cx="60" cy="70" r="5" fill="#263238"/>
+                <rect x="57.5" y="70" width="5" height="11" rx="2.5" fill="#263238"/>
+              </svg>
+            </div>
             <h1 id="station-19-heading" class="visually-hidden" tabindex="-1">Add some friction</h1>
           </div>
         </section>

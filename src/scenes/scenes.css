@@ -502,7 +502,7 @@
    numbers people need. Every level slide shares one header (badge, name, points) and one color. */
 
 .scene--cta,
-.scene--cta-pause,
+.scene--cta-lock,
 .scene--hub {
   --paper: #FBF6F0;
   --muted: #66767D;
@@ -520,36 +520,51 @@
 .scene--cta[data-level="3"] { --level: var(--l3); }
 
 .scene--cta .scene-canvas,
-.scene--cta-pause .scene-canvas,
+.scene--cta-lock .scene-canvas,
 .scene--hub .scene-canvas {
   background: radial-gradient(60% 50% at 50% 0%, #FFFFFF 0%, transparent 70%), var(--paper);
 }
 
-/* Transition: Jack hits pause on the feed. */
-.pause-art {
+/* Transition: one social app icon, and a lock that drops onto it once and stays. */
+.lock-stage {
   position: absolute;
-  inset: 8cqh 18cqw 6cqh;
+  left: 50%;
+  top: 50%;
+  inline-size: 56cqh;
+  aspect-ratio: 1;
+  translate: -50% -50%;
 }
 
-.scene .pause-art > svg {
-  inline-size: 100%;
-  block-size: 100%;
+.lock-stage::before {
+  content: "";
+  position: absolute;
+  inset: -14%;
+  border-radius: 50%;
+  background: #FDE7E1;
 }
 
-.scene--cta-pause[data-active] .pause-art { animation: rise-in 0.9s var(--ease-out) both; }
-
-.scene--cta-pause :is([data-layer="character"], [data-layer="plant"], [data-layer="button"]) {
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
+.lock-app {
+  position: absolute;
+  inset: 16%;
+  inline-size: 68%;
+  block-size: 68%;
+  filter: drop-shadow(0 2.4cqh 3cqh rgb(120 70 50 / 0.16));
 }
 
-.scene--cta-pause [data-layer="character"] { animation: ss-breathe 3.6s ease-in-out infinite; }
-.scene--cta-pause [data-layer="plant"] { animation: ss-sway 5s ease-in-out infinite alternate; }
-.scene--cta-pause [data-layer="button"] { transform-origin: 50% 50%; animation: pause-pulse 2.4s ease-in-out infinite; }
+.lock-badge {
+  position: absolute;
+  right: 6%;
+  bottom: 6%;
+  inline-size: 34%;
+  block-size: 34%;
+}
 
-@keyframes pause-pulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.05); }
+.scene--cta-lock[data-active] .lock-app { animation: rise-in 0.8s var(--ease-out) both; }
+.scene--cta-lock[data-active] .lock-badge { animation: lock-drop 0.7s cubic-bezier(0.34, 1.4, 0.64, 1) 0.9s both; }
+
+@keyframes lock-drop {
+  from { opacity: 0; transform: translateY(-40%) scale(1.5); }
+  to { opacity: 1; transform: none; }
 }
 
 /* Shared header on the level slides. */
