@@ -121,17 +121,19 @@
           </div>
         </section>
 
-        <!-- [SECTION: JACK'S FATIGUE LOOP] Run, scroll, unmotivated next morning, repeat: a slowly turning ring. -->
+        <!-- [SECTION: JACK'S FATIGUE LOOP] Run, scroll, unmotivated next morning; then FOMO (~12 s) and alone (~20 s) join. A slowly turning ring. -->
         <section id="station-25" class="station scene scene--fatigued scene--loop" data-station="25" data-transition="slide" inert aria-labelledby="station-25-heading">
           <div class="scene-canvas">
             <div class="loop-ring" aria-hidden="true">
               <svg class="loop-track" viewBox="-100 -100 200 200">
                 <defs><marker id="loop-arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#263238"/></marker></defs>
-                <g fill="none" stroke="#263238" stroke-width="2.4" stroke-linecap="round"><path d="M40.15 -44.59 A60 60 0 0 1 58.69 -12.47" marker-end="url(#loop-arrow)"/><path d="M18.54 57.06 A60 60 0 0 1 -18.54 57.06" marker-end="url(#loop-arrow)"/><path d="M-58.69 -12.47 A60 60 0 0 1 -40.15 -44.59" marker-end="url(#loop-arrow)"/></g>
+                <g fill="none" stroke="#263238" stroke-width="2.4" stroke-linecap="round"><g class="loop-track-3"><path d="M31.32 -62.60 A70 70 0 0 1 69.88 4.18" marker-end="url(#loop-arrow)"/><path d="M38.56 58.42 A70 70 0 0 1 -38.56 58.42" marker-end="url(#loop-arrow)"/><path d="M-69.88 4.18 A70 70 0 0 1 -31.32 -62.60" marker-end="url(#loop-arrow)"/></g><g class="loop-track-4"><path d="M31.32 -62.60 A70 70 0 0 1 62.60 -31.32" marker-end="url(#loop-arrow)"/><path d="M62.60 31.32 A70 70 0 0 1 31.32 62.60" marker-end="url(#loop-arrow)"/><path d="M-31.32 62.60 A70 70 0 0 1 -62.60 31.32" marker-end="url(#loop-arrow)"/><path d="M-62.60 -31.32 A70 70 0 0 1 -31.32 -62.60" marker-end="url(#loop-arrow)"/></g><g class="loop-track-5"><path d="M31.32 -62.60 A70 70 0 0 1 49.86 -49.13" marker-end="url(#loop-arrow)"/><path d="M69.22 10.44 A70 70 0 0 1 62.13 32.24" marker-end="url(#loop-arrow)"/><path d="M11.46 69.06 A70 70 0 0 1 -11.46 69.06" marker-end="url(#loop-arrow)"/><path d="M-62.13 32.24 A70 70 0 0 1 -69.22 10.44" marker-end="url(#loop-arrow)"/><path d="M-49.86 -49.13 A70 70 0 0 1 -31.32 -62.60" marker-end="url(#loop-arrow)"/></g></g>
               </svg>
-                <div class="loop-node" style="--a: -90deg"><div class="loop-face" data-art="ss:jack-trail"></div></div>
-                <div class="loop-node" style="--a: 30deg"><div class="loop-face" data-art="ss:loop-scroll"></div></div>
-                <div class="loop-node" style="--a: 150deg"><div class="loop-face" data-art="ss:loop-morning"></div></div>
+                <div class="loop-node" data-stop="run"><div class="loop-face" data-art="ss:jack-trail"></div></div>
+                <div class="loop-node" data-stop="scroll"><div class="loop-face" data-art="ss:loop-scroll"></div></div>
+                <div class="loop-node" data-stop="morning"><div class="loop-face" data-art="ss:loop-morning"></div></div>
+                <div class="loop-node" data-stop="fomo"><div class="loop-face" data-art="ss:loop-fomo"></div></div>
+                <div class="loop-node" data-stop="alone"><div class="loop-face" data-art="ss:loop-alone"></div></div>
             </div>
             <h1 id="station-25-heading" class="visually-hidden" tabindex="-1">Run, scroll, repeat</h1>
           </div>

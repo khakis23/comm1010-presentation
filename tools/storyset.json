@@ -20,5 +20,7 @@
   {"name": "social-scroll", "style": "pana", "query": "texting", "id": 2660, "slug": "texting", "drop": ["background-simple", "background-complete", "speech-bubbles"], "viewBox": "12 150 476 293"},
   {"name": "jack-fatigued", "style": "pana", "query": "feeling blue", "id": 2399, "slug": "feeling-blue", "drop": ["background-simple", "background-complete"], "viewBox": "21 139 459 335"},
   {"name": "loop-scroll", "style": "pana", "query": "texting", "id": 2660, "slug": "texting", "drop": ["background-simple", "background-complete", "speech-bubbles", "character-1"], "viewBox": "234 176 270 270"},
-  {"name": "loop-morning", "style": "pana", "query": "writers block", "id": 9180, "slug": "writers-block", "drop": ["background-simple", "background-complete", "speech-bubble", "2ggvdetif", "notebook"], "viewBox": "40 92 404 390"}
+  {"name": "loop-morning", "style": "pana", "query": "writers block", "id": 9180, "slug": "writers-block", "drop": ["background-simple", "background-complete", "speech-bubble", "2ggvdetif", "notebook"], "viewBox": "40 92 404 390"},
+  {"name": "loop-fomo", "style": "pana", "query": "fomo", "id": 4413, "slug": "fomo", "drop": ["background-simple", "background-complete", "icons", "plant"], "viewBox": "40 84 420 420"},
+  {"name": "loop-alone", "style": "pana", "query": "alone", "id": 3218, "slug": "alone", "drop": ["background-simple", "background-complete", "seagull", "birds"], "viewBox": "160 84 420 420"}
 ]

@@ -542,9 +542,13 @@
 .scene--fatigued [data-storyset="jack-fatigued"] [data-layer="character"] { animation: ss-breathe 5s ease-in-out infinite; }
 .scene--fatigued [data-layer="plant"] { animation: ss-sway 6s ease-in-out infinite alternate; }
 
-/* The loop: a ring that turns slowly; each scene counter-turns so it always stays upright. */
+/* The loop: a ring that turns slowly; each scene counter-turns so it always stays upright. It opens with three
+   stops, then FOMO joins at ~12 s and "alone" at ~20 s; the stops slide around to make room and the arrows redraw.
+   The resting (no-animation) state is the full five-stop loop, so reduced motion still shows everything. */
+@property --a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+
 .loop-ring {
-  --size: 94cqh;
+  --size: 96cqh;
   position: absolute;
   left: 50%;
   top: 50%;
@@ -560,15 +564,23 @@
   block-size: 100%;
 }
 
+.loop-track-3, .loop-track-4 { opacity: 0; }
+
 .loop-node {
   position: absolute;
   left: 50%;
   top: 50%;
-  inline-size: 35%;
+  inline-size: 28%;
   aspect-ratio: 1;
   translate: -50% -50%;
-  transform: rotate(var(--a)) translateX(calc(var(--size) * 0.3)) rotate(calc(-1 * var(--a)));
+  transform: rotate(var(--a)) translateX(calc(var(--size) * 0.35)) rotate(calc(-1 * var(--a)));
 }
+
+.loop-node[data-stop="run"] { --a: -90deg; }
+.loop-node[data-stop="scroll"] { --a: -18deg; }
+.loop-node[data-stop="morning"] { --a: 54deg; }
+.loop-node[data-stop="fomo"] { --a: 126deg; }
+.loop-node[data-stop="alone"] { --a: 198deg; }
 
 .loop-face {
   inline-size: 100%;
@@ -579,7 +591,7 @@
   border-radius: 50%;
   overflow: hidden;
   background: #FFFFFF;
-  box-shadow: 0 0 0 1.4cqh var(--coral-soft), 0 1.6cqh 3cqh rgb(80 60 60 / 0.1);
+  box-shadow: 0 0 0 1.2cqh var(--coral-soft), 0 1.6cqh 3cqh rgb(80 60 60 / 0.1);
 }
 
 .scene .loop-face > svg {
@@ -589,9 +601,32 @@
 
 .scene--loop[data-active] .loop-ring { animation: fade-in 1s ease both, loop-spin 40s linear infinite; }
 .scene--loop[data-active] .loop-face { animation: loop-unspin 40s linear infinite; }
+.scene--loop[data-active] .loop-node[data-stop="scroll"] { animation: grow-scroll 22s ease-in-out both; }
+.scene--loop[data-active] .loop-node[data-stop="morning"] { animation: grow-morning 22s ease-in-out both; }
+.scene--loop[data-active] .loop-node[data-stop="fomo"] { animation: grow-fomo 22s ease-in-out both; }
+.scene--loop[data-active] .loop-node[data-stop="alone"] { animation: grow-alone 22s ease-in-out both; }
+.scene--loop[data-active] .loop-track-3 { animation: track-3 22s ease both; }
+.scene--loop[data-active] .loop-track-4 { animation: track-4 22s ease both; }
+.scene--loop[data-active] .loop-track-5 { animation: track-5 22s ease both; }
 
 @keyframes loop-spin { to { rotate: 360deg; } }
 @keyframes loop-unspin { to { rotate: -360deg; } }
+
+/* 22 s timeline: 54.5% = 12 s, 60% = 13.2 s, 90.9% = 20 s, 96.4% = 21.2 s. */
+@keyframes grow-scroll { 0%, 54.5% { --a: 30deg; } 60%, 90.9% { --a: 0deg; } 96.4%, 100% { --a: -18deg; } }
+@keyframes grow-morning { 0%, 54.5% { --a: 150deg; } 60%, 90.9% { --a: 90deg; } 96.4%, 100% { --a: 54deg; } }
+@keyframes grow-fomo {
+  0%, 54.5% { --a: 180deg; opacity: 0; scale: 0.5; }
+  60%, 90.9% { --a: 180deg; opacity: 1; scale: 1; }
+  96.4%, 100% { --a: 126deg; opacity: 1; scale: 1; }
+}
+@keyframes grow-alone {
+  0%, 90.9% { opacity: 0; scale: 0.5; }
+  96.4%, 100% { opacity: 1; scale: 1; }
+}
+@keyframes track-3 { 0%, 54.5% { opacity: 1; } 60%, 100% { opacity: 0; } }
+@keyframes track-4 { 0%, 54.5% { opacity: 0; } 60%, 90.9% { opacity: 1; } 96.4%, 100% { opacity: 0; } }
+@keyframes track-5 { 0%, 90.9% { opacity: 0; } 96.4%, 100% { opacity: 1; } }
 
 /* ---------- Call to action ---------- */
 /* From here the slides are the focus, not a backdrop: words are allowed, but only the exact button labels and
