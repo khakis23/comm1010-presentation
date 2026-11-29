@@ -237,6 +237,124 @@
           </div>
         </section>
 
+        <!-- [CALL TO ACTION] Transition: Jack hits pause on the feed. No text. -->
+        <section id="station-19" class="station scene scene--cta-pause" data-station="19" data-transition="slide" data-mood="calm" inert aria-labelledby="station-19-heading">
+          <div class="scene-canvas">
+            <div class="pause-art" data-art="ss:cta-pause"></div>
+            <h1 id="station-19-heading" class="visually-hidden" tabindex="-1">Add some friction</h1>
+          </div>
+        </section>
+
+        <!-- [CALL TO ACTION] The game: three levels, stackable, class goal 20. This and the level slides are the focus, so they carry words. -->
+        <section id="station-20" class="station scene scene--cta scene--cta-game" data-station="20" data-transition="slide" inert aria-labelledby="station-20-heading">
+          <div class="scene-canvas">
+            <h1 id="station-20-heading" class="visually-hidden" tabindex="-1">Three levels of friction</h1>
+            <p class="game-phones"><span class="game-phone-icon" aria-hidden="true"></span>Phones out</p>
+            <ol class="game-ladder">
+              <li class="game-rung" data-level="1"><span class="game-rung-level">Level 1</span><span class="game-rung-pts">+1</span><span class="game-rung-name">Lock an app</span></li>
+              <li class="game-rung" data-level="2"><span class="game-rung-level">Level 2</span><span class="game-rung-pts">+3</span><span class="game-rung-name">Delete an app</span></li>
+              <li class="game-rung" data-level="3"><span class="game-rung-level">Level 3</span><span class="game-rung-pts">+10</span><span class="game-rung-name">Delete an account</span></li>
+            </ol>
+            <p class="game-stack">Stack it: every app counts</p>
+            <p class="game-goal">Class goal · 20</p>
+          </div>
+        </section>
+
+        <!-- [CALL TO ACTION] Level 1: two panes, iPhone and Android. -->
+        <section id="station-21" class="station scene scene--cta" data-station="21" data-level="1" data-transition="slide" inert aria-labelledby="station-21-heading">
+          <div class="scene-canvas">
+            <header class="cta-head">
+              <p class="cta-badge" aria-hidden="true"><span>Level</span><b>1</b></p>
+              <h1 id="station-21-heading" class="cta-title" tabindex="-1"><span class="visually-hidden">Level 1: </span>Lock an app</h1>
+              <p class="cta-pts"><span class="visually-hidden">Worth </span>+1<span class="visually-hidden"> point</span></p>
+            </header>
+            <div class="cta-panes cta-panes--2">
+              <section class="cta-pane" aria-label="iPhone">
+                <h2 class="cta-os"><span class="cta-os-icon cta-os-icon--phone" aria-hidden="true"></span>iPhone</h2>
+                <ol class="cta-steps">
+                  <li><span class="cta-verb">Hold</span> the app icon</li>
+                  <li><span class="cta-verb">Tap</span> <span class="tap">Require Face ID</span></li>
+                  <li><span class="cta-verb">Tap</span> <span class="tap">Hide and Require Face ID</span></li>
+                </ol>
+              </section>
+              <section class="cta-pane" aria-label="Android">
+                <h2 class="cta-os"><span class="cta-os-icon cta-os-icon--phone" aria-hidden="true"></span>Android</h2>
+                <p class="cta-lead"><span class="cta-verb">Settings → search</span></p>
+                <dl class="cta-brands">
+                  <dt>Pixel</dt><dd><span class="tap">Private space</span></dd>
+                  <dt>Samsung</dt><dd><span class="tap">Secure Folder</span></dd>
+                  <dt>Other</dt><dd><span class="tap">App lock</span></dd>
+                </dl>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <!-- [CALL TO ACTION] Level 2: one pane, the same on both phones. -->
+        <section id="station-22" class="station scene scene--cta" data-station="22" data-level="2" data-transition="slide" inert aria-labelledby="station-22-heading">
+          <div class="scene-canvas">
+            <header class="cta-head">
+              <p class="cta-badge" aria-hidden="true"><span>Level</span><b>2</b></p>
+              <h1 id="station-22-heading" class="cta-title" tabindex="-1"><span class="visually-hidden">Level 2: </span>Delete an app</h1>
+              <p class="cta-pts"><span class="visually-hidden">Worth </span>+3<span class="visually-hidden"> points</span></p>
+            </header>
+            <div class="cta-panes cta-panes--1">
+              <section class="cta-pane" aria-label="iPhone and Android">
+                <ol class="cta-steps">
+                  <li><span class="cta-verb">Hold</span> the app icon</li>
+                  <li><span class="cta-verb">Tap</span> <span class="tap">Remove App</span> <span class="cta-or">or</span> <span class="tap">Uninstall</span></li>
+                  <li><span class="cta-verb">Confirm</span> <span class="tap">Delete</span> <span class="cta-or">or</span> <span class="tap">OK</span></li>
+                </ol>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <!-- [CALL TO ACTION] Level 3: three panes. Instagram leads; Facebook follows the same Meta path. -->
+        <section id="station-23" class="station scene scene--cta" data-station="23" data-level="3" data-transition="slide" inert aria-labelledby="station-23-heading">
+          <div class="scene-canvas">
+            <header class="cta-head">
+              <p class="cta-badge" aria-hidden="true"><span>Level</span><b>3</b></p>
+              <h1 id="station-23-heading" class="cta-title" tabindex="-1"><span class="visually-hidden">Level 3: </span>Delete an account</h1>
+              <p class="cta-pts"><span class="visually-hidden">Worth </span>+10<span class="visually-hidden"> points</span></p>
+            </header>
+            <div class="cta-panes cta-panes--3">
+              <section class="cta-pane cta-pane--lead" aria-label="Instagram and Facebook">
+                <h2 class="cta-os"><span class="cta-app cta-app--ig" aria-hidden="true"></span>Instagram</h2>
+                <ol class="cta-steps cta-steps--path">
+                  <li>Profile → <span class="tap">☰</span></li>
+                  <li><span class="tap">Accounts Center</span></li>
+                  <li><span class="tap">Personal details</span></li>
+                  <li><span class="tap">Account ownership and control</span></li>
+                  <li><span class="tap">Deactivation or deletion</span></li>
+                  <li><span class="tap">Delete account</span></li>
+                </ol>
+                <p class="cta-also"><span class="cta-app cta-app--fb" aria-hidden="true"></span>Facebook: <span class="tap">☰</span> → <span class="tap">Settings</span> → same steps</p>
+              </section>
+              <section class="cta-pane" aria-label="TikTok">
+                <h2 class="cta-os"><span class="cta-app cta-app--tt" aria-hidden="true"></span>TikTok</h2>
+                <ol class="cta-steps cta-steps--path">
+                  <li>Profile → <span class="tap">☰</span></li>
+                  <li><span class="tap">Settings and privacy</span></li>
+                  <li><span class="tap">Account</span></li>
+                  <li><span class="tap">Deactivate or delete account</span></li>
+                  <li><span class="tap">Delete account</span></li>
+                </ol>
+              </section>
+              <section class="cta-pane" aria-label="Snapchat">
+                <h2 class="cta-os"><span class="cta-app cta-app--sc" aria-hidden="true"></span>Snapchat</h2>
+                <ol class="cta-steps cta-steps--path">
+                  <li>Profile → <span class="tap">⚙</span></li>
+                  <li><span class="tap">Account Actions</span></li>
+                  <li><span class="tap">Delete Account</span></li>
+                  <li>Log in → <span class="tap">Continue</span></li>
+                </ol>
+              </section>
+            </div>
+            <p class="cta-footnote"><span class="cta-clock" aria-hidden="true"></span>Stay logged out for 30 days, or it cancels</p>
+          </div>
+        </section>
+
         <section id="station-18" class="station station-demo" data-station="18" data-transition="cut" inert aria-labelledby="station-18-heading">
           <div class="demo-card demo-card--wide">
             <p class="transition-pill">[TRANSITION: cut] · alias: none</p>

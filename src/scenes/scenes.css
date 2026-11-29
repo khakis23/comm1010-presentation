@@ -497,6 +497,404 @@
   animation: ss-sway 5s ease-in-out infinite alternate;
 }
 
+/* ---------- Call to action ---------- */
+/* From here the slides are the focus, not a backdrop: words are allowed, but only the exact button labels and
+   numbers people need. Every level slide shares one header (badge, name, points) and one color. */
+
+.scene--cta,
+.scene--cta-pause,
+.scene--hub {
+  --paper: #FBF6F0;
+  --muted: #66767D;
+  --l1: #2E9C8A;
+  --l1-soft: #DDF1EC;
+  --l2: #E39A2D;
+  --l2-soft: #FBEBD2;
+  --l3: #F26B5B;
+  --l3-soft: #FDE2DD;
+  --level: var(--ss-ink);
+}
+
+.scene--cta[data-level="1"] { --level: var(--l1); }
+.scene--cta[data-level="2"] { --level: var(--l2); }
+.scene--cta[data-level="3"] { --level: var(--l3); }
+
+.scene--cta .scene-canvas,
+.scene--cta-pause .scene-canvas,
+.scene--hub .scene-canvas {
+  background: radial-gradient(60% 50% at 50% 0%, #FFFFFF 0%, transparent 70%), var(--paper);
+}
+
+/* Transition: Jack hits pause on the feed. */
+.pause-art {
+  position: absolute;
+  inset: 8cqh 18cqw 6cqh;
+}
+
+.scene .pause-art > svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.scene--cta-pause[data-active] .pause-art { animation: rise-in 0.9s var(--ease-out) both; }
+
+.scene--cta-pause :is([data-layer="character"], [data-layer="plant"], [data-layer="button"]) {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.scene--cta-pause [data-layer="character"] { animation: ss-breathe 3.6s ease-in-out infinite; }
+.scene--cta-pause [data-layer="plant"] { animation: ss-sway 5s ease-in-out infinite alternate; }
+.scene--cta-pause [data-layer="button"] { transform-origin: 50% 50%; animation: pause-pulse 2.4s ease-in-out infinite; }
+
+@keyframes pause-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+/* Shared header on the level slides. */
+.cta-head {
+  position: absolute;
+  top: 5cqh;
+  left: 5cqw;
+  right: 5cqw;
+  display: flex;
+  align-items: center;
+  gap: 2.4cqw;
+}
+
+.cta-badge {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  inline-size: 16cqh;
+  block-size: 16cqh;
+  margin: 0;
+  border-radius: 4cqh;
+  background: var(--level);
+  color: #FFFFFF;
+  line-height: 0.85;
+}
+
+.cta-badge span {
+  font-size: 2.6cqh;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.cta-badge b { font-size: 10cqh; font-weight: 800; }
+
+.cta-title {
+  margin: 0;
+  font-size: 8cqh;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--ss-ink);
+}
+
+.cta-pts {
+  margin: 0 0 0 auto;
+  padding: 0.6cqh 3.2cqh;
+  border-radius: 99px;
+  background: var(--level);
+  color: #FFFFFF;
+  font-size: 9cqh;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.cta-panes {
+  position: absolute;
+  top: 27cqh;
+  bottom: 6cqh;
+  left: 5cqw;
+  right: 5cqw;
+  display: grid;
+  gap: 2.4cqw;
+}
+
+.cta-panes--1 { left: 17cqw; right: 17cqw; }
+.cta-panes--2 { grid-template-columns: 1fr 1fr; }
+.cta-panes--3 { grid-template-columns: 1.2fr 1fr 1fr; gap: 1.8cqw; bottom: 12cqh; }
+
+.cta-pane {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  min-inline-size: 0;
+  padding: 3.6cqh 2.8cqw;
+  border-radius: 3cqh;
+  background: #FFFFFF;
+  box-shadow: 0 0.4cqh 0 rgb(38 50 56 / 0.05), 0 1.6cqh 3.6cqh rgb(120 70 50 / 0.08);
+}
+
+.cta-pane--lead { outline: 0.5cqh solid var(--l3-soft); }
+.cta-panes--1 .cta-pane { justify-content: center; }
+.cta-panes--3 .cta-pane { padding: 3cqh 1.8cqw; }
+
+/* Two panes: slightly smaller type so the longest label stays on one line. */
+.cta-panes--2 :is(.cta-steps li, .cta-brands, .cta-lead) { font-size: 4cqh; }
+
+/* One pane: room to go bigger. */
+.cta-panes--1 .cta-steps { gap: 5cqh; }
+.cta-panes--1 .cta-steps li { font-size: 5.2cqh; min-block-size: 7.6cqh; padding-inline-start: 9.6cqh; }
+.cta-panes--1 .cta-steps li::before { inline-size: 7.6cqh; block-size: 7.6cqh; font-size: 3.8cqh; }
+
+.cta-os {
+  display: flex;
+  align-items: center;
+  gap: 1.4cqh;
+  margin: 0 0 3.6cqh;
+  font-size: 5cqh;
+  font-weight: 800;
+  color: var(--ss-ink);
+}
+
+.cta-panes--3 .cta-os { margin-block-end: 2.4cqh; font-size: 4cqh; }
+
+/* A simple phone glyph, not a brand mark. */
+.cta-os-icon--phone {
+  inline-size: 3cqh;
+  block-size: 5cqh;
+  border: 0.6cqh solid var(--ss-ink);
+  border-radius: 0.9cqh;
+}
+
+.cta-app {
+  display: inline-block;
+  inline-size: 4.4cqh;
+  block-size: 4.4cqh;
+  border-radius: 1.2cqh;
+  flex: none;
+}
+
+.cta-app--ig { background: linear-gradient(135deg, #F9CE34, #EE2A7B 55%, #6228D7); }
+.cta-app--fb { background: #1877F2; border-radius: 50%; }
+.cta-app--tt { background: #111111; box-shadow: inset 0.5cqh 0 0 #25F4EE, inset -0.5cqh 0 0 #FE2C55; }
+.cta-app--sc { background: #FFFC00; outline: 0.3cqh solid var(--ss-ink); outline-offset: -0.3cqh; }
+
+/* Numbered steps. */
+.cta-steps {
+  display: grid;
+  gap: 3.8cqh;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.cta-steps li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6cqh 1.2cqh;
+  min-block-size: 6.4cqh;
+  padding-inline-start: 8.2cqh;
+  position: relative;
+  counter-increment: step;
+  font-size: 4.4cqh;
+  font-weight: 800;
+  color: var(--ss-ink);
+}
+
+.cta-steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 50%;
+  translate: 0 -50%;
+  display: grid;
+  place-items: center;
+  inline-size: 6.4cqh;
+  block-size: 6.4cqh;
+  border-radius: 50%;
+  background: var(--level);
+  color: #FFFFFF;
+  font-size: 3.2cqh;
+}
+
+.cta-steps--path { gap: 1.6cqh; }
+
+.cta-steps--path li {
+  min-block-size: 4.6cqh;
+  padding-inline-start: 6cqh;
+  font-size: 2.9cqh;
+}
+
+.cta-steps--path .tap { white-space: normal; }
+
+.cta-steps--path li::before {
+  inline-size: 4.4cqh;
+  block-size: 4.4cqh;
+  font-size: 2.4cqh;
+}
+
+/* "Tap this": looks like the button label people will see on their phone. */
+.tap {
+  display: inline-block;
+  padding: 0.3cqh 1.4cqh 0.5cqh;
+  border: 0.35cqh solid var(--ss-ink);
+  border-radius: 1.4cqh;
+  background: #FFFFFF;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.cta-verb,
+.cta-or {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.cta-lead {
+  margin: 0 0 2.6cqh;
+  font-size: 4.4cqh;
+  font-weight: 800;
+}
+
+.cta-brands {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 2.6cqh 2cqw;
+  margin: 0;
+  font-size: 4.4cqh;
+  font-weight: 800;
+}
+
+.cta-brands dt { color: var(--ss-ink); }
+.cta-brands dd { margin: 0; }
+
+.cta-also {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8cqh;
+  margin: auto 0 0;
+  padding-block-start: 1.6cqh;
+  border-block-start: 0.3cqh dashed #E6DED4;
+  font-size: 2.5cqh;
+  font-weight: 800;
+  color: var(--muted);
+}
+
+.cta-also .cta-app { inline-size: 3cqh; block-size: 3cqh; }
+.cta-also .tap { font-size: 2.3cqh; padding: 0.1cqh 1cqh 0.3cqh; border-width: 0.3cqh; color: var(--ss-ink); }
+
+.cta-footnote {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4cqh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.4cqh;
+  margin: 0;
+  font-size: 3.4cqh;
+  font-weight: 800;
+  color: var(--ss-ink);
+}
+
+.cta-clock {
+  inline-size: 3.6cqh;
+  block-size: 3.6cqh;
+  border: 0.5cqh solid var(--l3);
+  border-radius: 50%;
+  background:
+    linear-gradient(var(--l3), var(--l3)) 50% 30% / 0.5cqh 35% no-repeat,
+    linear-gradient(var(--l3), var(--l3)) 65% 50% / 30% 0.5cqh no-repeat;
+}
+
+/* Entrances: header first, then panes left to right. */
+.scene--cta[data-active] .cta-head { animation: rise-in 0.6s var(--ease-out) both; }
+.scene--cta[data-active] .cta-pane { animation: rise-in 0.7s var(--ease-out) both; }
+.scene--cta[data-active] .cta-pane:nth-child(2) { animation-delay: 0.15s; }
+.scene--cta[data-active] .cta-pane:nth-child(3) { animation-delay: 0.3s; }
+.scene--cta[data-active] .cta-footnote { animation: fade-in 0.6s ease 0.6s both; }
+
+/* The game overview: three rising blocks. */
+.game-phones {
+  position: absolute;
+  top: 6cqh;
+  left: 6cqw;
+  display: flex;
+  align-items: center;
+  gap: 1.6cqh;
+  margin: 0;
+  font-size: 5cqh;
+  font-weight: 800;
+  color: var(--ss-ink);
+}
+
+.game-phone-icon {
+  inline-size: 3.4cqh;
+  block-size: 5.6cqh;
+  border: 0.7cqh solid var(--ss-ink);
+  border-radius: 1cqh;
+}
+
+.game-ladder {
+  position: absolute;
+  inset: 17cqh 6cqw 21cqh;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: end;
+  gap: 3cqw;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.game-rung {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2cqh;
+  padding: 3.4cqh 2.6cqw;
+  border-radius: 3cqh;
+  color: #FFFFFF;
+  transform-origin: 50% 100%;
+}
+
+.game-rung[data-level="1"] { background: var(--l1); block-size: 52%; }
+.game-rung[data-level="2"] { background: var(--l2); block-size: 76%; }
+.game-rung[data-level="3"] { background: var(--l3); block-size: 100%; }
+
+.game-rung-level { font-size: 3cqh; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.92; }
+.game-rung-pts { font-size: 9cqh; font-weight: 800; line-height: 1; }
+.game-rung-name { font-size: 4.4cqh; font-weight: 800; line-height: 1.1; }
+
+.game-stack,
+.game-goal {
+  position: absolute;
+  bottom: 7cqh;
+  margin: 0;
+  font-size: 4.6cqh;
+  font-weight: 800;
+  color: var(--ss-ink);
+}
+
+.game-stack { left: 6cqw; }
+
+.game-goal {
+  right: 6cqw;
+  padding: 0.4cqh 2.8cqh 0.8cqh;
+  border-radius: 99px;
+  background: var(--ss-ink);
+  color: #FFFFFF;
+}
+
+.scene--cta-game[data-active] .game-rung { animation: rung-grow 0.8s var(--ease-out) both; }
+.scene--cta-game[data-active] .game-rung[data-level="2"] { animation-delay: 0.2s; }
+.scene--cta-game[data-active] .game-rung[data-level="3"] { animation-delay: 0.4s; }
+.scene--cta-game[data-active] :is(.game-stack, .game-goal, .game-phones) { animation: fade-in 0.6s ease 0.8s both; }
+
+@keyframes rung-grow {
+  from { transform: scaleY(0.2); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
 /* ---------- Reduced motion ---------- */
 
 @media (prefers-reduced-motion: reduce) {
