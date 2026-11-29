@@ -4,7 +4,7 @@ Vite builds three independent HTML entry points with shared wireframe styles and
 
 | Route | Responsibilities |
 | --- | --- |
-| `index.html` | A CSS 3D camera, illustrated scene stations, keyboard controls, interactive widgets, QR, and live voting telemetry |
+| `index.html` | A CSS 3D camera, illustrated scene stations, keyboard controls, QR, and live voting telemetry |
 | `clicker.html` | Paired remote navigation, station readback, haptic taps, speech timer, and board commands |
 | `vote.html` | Audience action steppers, ballot scoring, submission, and confirmation |
 

@@ -256,40 +256,7 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
-const memory = get('memory-experiment');
-const memoryButton = get('memory-decay');
-const memoryCards = Array.from(memory.querySelectorAll('[data-memory-card]'));
-memoryButton.addEventListener('click', () => {
-  const decayed = memory.dataset.state === 'baseline';
-  memory.dataset.state = decayed ? 'decayed' : 'baseline';
-  memoryButton.setAttribute('aria-pressed', String(decayed));
-  for (const card of memoryCards) card.hidden = decayed && card.hasAttribute('data-decays');
-  const recalled = memoryCards.filter((card) => !card.hidden).length;
-  text('memory-result', `${recalled} of ${memoryCards.length} example items recalled.`);
-});
-
-const lifespan = get('lifespan-hours');
-function renderLifespan() {
-  const hours = lifespan.valueAsNumber;
-  const years = hours * 80 / 16;
-  const format = (number) => number.toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-  const hoursLabel = `${format(hours)} hours per day`;
-  lifespan.setAttribute('aria-valuetext', hoursLabel);
-  get('lifespan-result').value = `${hoursLabel} · ${format(years)} conscious years`;
-}
-lifespan.addEventListener('input', renderLifespan);
-renderLifespan();
-
-const friction = get('friction-protocol');
-const frictionButton = get('friction-toggle');
-frictionButton.addEventListener('click', () => {
-  const shielded = friction.dataset.state === 'default';
-  friction.dataset.state = shielded ? 'shielded' : 'default';
-  frictionButton.setAttribute('aria-pressed', String(shielded));
-  text('friction-state', shielded ? 'Biometric Shield active' : 'Default OS');
-});
-
-for (const control of [start, simulate, reset, memoryButton, lifespan, frictionButton]) {
+for (const control of [start, simulate, reset]) {
   control.disabled = false;
 }
 if (camera.hasStationLink) presentation.enter();

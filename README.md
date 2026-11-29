@@ -6,7 +6,7 @@ An interactive web application and live audience telemetry system for demonstrat
 
 ## Overview
 
-Reclaim replaces conventional static presentation slides with an interactive, full-viewport web application designed for live demonstrations. It couples a 15-station presenter stage with a paired phone clicker (`/clicker.html`) and a live audience voting page (`/vote.html`).
+Reclaim replaces conventional static presentation slides with an interactive, full-viewport web application designed for live demonstrations. It couples a 10-station presenter stage with a paired phone clicker (`/clicker.html`) and a live audience voting page (`/vote.html`).
 
 - **Live Stage:** [https://khakis23.github.io/comm1010-presentation/](https://khakis23.github.io/comm1010-presentation/)
 - **Mobile Telemetry Input:** [https://khakis23.github.io/comm1010-presentation/vote.html](https://khakis23.github.io/comm1010-presentation/vote.html)

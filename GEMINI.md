@@ -5,9 +5,7 @@ Own the visual treatment, type, palette, motion, imagery and narrative of the CO
 ## Presenter stage
 
 - `#presenter-lobby` holds the Start button, clicker QR and connection states. `#emergency-controls` holds the pairing link, station navigation, simulation, reset and animation controls. Preserve the paired clicker QR's white margin.
-- `#stage-viewport` fills the viewport and provides perspective. `#stage-world` contains `#station-1` through `#station-15`, each marked with `data-station`. Style station interiors, leaving the world and station transforms under camera control. The active station has `data-active`. The other stations use `inert`.
-- `#memory-experiment[data-state]` switches between `baseline` and `decayed`. Add `data-memory-card` to each example item and `data-decays` to the items hidden by the simulation.
-- `#lifespan-hours` and `#lifespan-result` form the attention calculator. `#friction-protocol[data-state]` switches between `default` and `shielded`.
+- `#stage-viewport` fills the viewport and provides perspective. `#stage-world` contains stations `#station-1` through `#station-4`, then `#station-19` through `#station-23` and `#station-18` (the Action Hub), each marked with `data-station`. Style station interiors, leaving the world and station transforms under camera control. The active station has `data-active`. The other stations use `inert`.
 - `#action-hub[data-goal]` switches between `pending` and `achieved`. Station 18 (the Action Hub, last in the deck) has one beat: beat 0 shows `#action-instructions` (QR and level reminder; the voting link is visually hidden); beat 1 shows `#action-telemetry` (total, the `#board-bar` segments colored by level, goal marker, per-level breakdown) and moves the QR to a corner. Preserve the QR's full white margin.
 - Stations 19–23 are the call to action: a wordless transition, the three-level overview, then one instruction slide per level (`data-level` sets the level color). These are the focus of the talk, so they carry exact button labels; see [.agents/SCENES.md](.agents/SCENES.md).
 

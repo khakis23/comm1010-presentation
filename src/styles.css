@@ -235,40 +235,6 @@ button {
   overflow: auto;
 }
 
-.station-demo {
-  display: grid;
-  place-items: safe center;
-  padding: clamp(1rem, 3vw, 2.5rem);
-}
-
-.demo-card {
-  inline-size: min(100%, 40rem);
-  padding: clamp(1.5rem, 3.2vw, 2.4rem);
-  background: #ffffff;
-  border: 2px solid #181818;
-  border-radius: 1rem;
-  box-shadow: 0 14px 36px rgb(0 0 0 / 0.08);
-}
-
-.demo-card--wide {
-  inline-size: min(100%, 56rem);
-}
-
-.demo-card h1 {
-  margin-block: 0.5rem 0.65rem;
-}
-
-.transition-pill {
-  display: inline-block;
-  margin: 0;
-  padding: 0.2rem 0.65rem;
-  border: 1.5px solid #181818;
-  border-radius: 999px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.82rem;
-  font-weight: 700;
-}
-
 #station-1 {
   display: grid;
   place-items: center;
@@ -381,12 +347,6 @@ button {
     grid-template-columns: 1fr 1fr;
     gap: 1rem;
   }
-}
-
-#lifespan-hours {
-  display: block;
-  inline-size: min(100%, 32rem);
-  min-block-size: 44px;
 }
 
 #clicker {
