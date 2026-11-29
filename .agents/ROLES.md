@@ -12,4 +12,6 @@
 - Own presentation controls, QR encoding, point calculation, vote validation, sync, tests and offline simulation.
 - Keep CSS to resets and the functional layout and sizing needed to operate the wireframes.
 
+Illustrated scenes follow [SCENES.md](SCENES.md) no matter which agent builds them.
+
 Coordinate any changes to station IDs, form controls, status regions or JavaScript data attributes with the code that uses them.

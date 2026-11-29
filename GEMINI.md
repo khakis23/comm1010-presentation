@@ -14,7 +14,7 @@ Station headings are shared with the clicker. Keep the heading IDs, focus behavi
 
 ## Scene stations
 
-Station 1 (Good morning) is an illustrated scene in `src/scenes/`; the Jack and Jill scenes are not built yet. People are Open Peeps composed by `npm run peeps` from `tools/peeps/cast.mjs`; scenery is Storyset Bro, rebuilt with people removed by `npm run storyset` from `tools/storyset.json`. Storyset colors map to `--ss-accent`, `--ss-ink`, `--ss-paper` and `--ss-gray`, and each scene's `data-mood` (`calm`, `uneasy`, `stress`) shifts the palette. A station with `data-beats="N"` advances through N extra beats before the camera moves.
+Illustrated stations follow [.agents/SCENES.md](.agents/SCENES.md): whole Storyset "pana" scenes with their people kept, built by `npm run storyset` from `tools/storyset.json`, and animated only with the motion vocabulary listed there. Don't draw or cut up characters. Open Peeps (`npm run peeps`) is retired for new scenes. Scene styles live in `src/scenes/scenes.css`. Bro-era scenes map Storyset colors to `--ss-accent`, `--ss-ink`, `--ss-paper` and `--ss-gray`, and `data-mood` (`calm`, `uneasy`, `stress`) shifts that palette. A station with `data-beats="N"` advances through N extra beats before the camera moves.
 
 ## Mobile routes
 
