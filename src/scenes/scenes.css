@@ -630,7 +630,7 @@
 
 /* ---------- Evil company: Meta's internal chat ---------- */
 /* An old-iPhone style thread. Each beat sends one message: typing dots for a moment, then a springy pop.
-   The quotes and source are the one place text belongs: evidence the speech cites, not a repeat of it. */
+   A three-person group chat. The quotes are the one place text belongs: evidence the speech cites. */
 
 .scene--chat {
   --paper: #FBF6F0;
@@ -641,8 +641,7 @@
 
 .scene--chat .scene-canvas { background: radial-gradient(60% 50% at 50% 0%, #FFFFFF 0%, transparent 70%), var(--paper); }
 
-.chat-head,
-.chat-source {
+.chat-head {
   position: absolute;
   left: 0;
   right: 0;
@@ -653,7 +652,7 @@
   color: var(--muted);
 }
 
-.chat-head { top: 5cqh; letter-spacing: 0.04em; }
+.chat-head { top: 5cqh; font-size: 3.4cqh; letter-spacing: 0.04em; color: var(--ss-ink); }
 .chat-head::after {
   content: "";
   display: block;
@@ -663,8 +662,6 @@
   background: #E9E1D7;
   border-radius: 1cqh;
 }
-
-.chat-source { bottom: 4.5cqh; font-size: 2.4cqh; opacity: 0; transition: opacity 0.6s ease 1s; }
 
 .chat-thread {
   position: absolute;
@@ -783,15 +780,9 @@
   animation: typing-show 1s ease both;
 }
 
-.scene--chat[data-beat="2"] [data-msg="2"] .chat-delivered,
 .scene--chat[data-beat="3"] [data-msg="3"] .chat-delivered { animation: fade-in 0.4s ease 1.5s both; }
 
-.scene--chat:is([data-beat="1"], [data-beat="2"], [data-beat="3"]) .chat-source { opacity: 1; }
 
-/* Like iMessage, a run of messages from one sender keeps the face on the latest only. */
-.scene--chat[data-beat="3"] [data-msg="2"] .chat-avatar { animation: avatar-hand-off 0.3s ease 0.9s both; }
-
-@keyframes avatar-hand-off { from { opacity: 1; } to { opacity: 0; } }
 
 @keyframes bubble-pop {
   from { opacity: 0; transform: translateY(2cqh) scale(0.3); }

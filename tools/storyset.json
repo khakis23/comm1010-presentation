@@ -24,5 +24,6 @@
   {"name": "loop-fomo", "style": "pana", "query": "fomo", "id": 4413, "slug": "fomo", "drop": ["background-simple", "background-complete", "icons", "plant"], "viewBox": "40 84 420 420"},
   {"name": "loop-alone", "style": "pana", "query": "alone", "id": 3218, "slug": "alone", "drop": ["background-simple", "background-complete", "seagull", "birds"], "viewBox": "160 84 420 420"},
   {"name": "chat-cash", "style": "pana", "query": "money", "id": 6546, "slug": "banknote", "drop": ["background-simple", "floor"], "viewBox": "172 100 180 180"},
-  {"name": "chat-suit", "style": "pana", "query": "leader", "id": 8530, "slug": "leader", "drop": ["background-simple", "background-complete", "speech-bubble", "plants", "desk"], "viewBox": "262 40 170 170"}
+  {"name": "chat-suit", "style": "pana", "query": "leader", "id": 8530, "slug": "leader", "drop": ["background-simple", "background-complete", "speech-bubble", "plants", "desk"], "viewBox": "262 40 170 170"},
+  {"name": "chat-boss", "style": "pana", "query": "businessman", "id": 2145, "slug": "businessman", "drop": ["background-simple", "background-complete", "floor", "briefcase", "plant", "desk"], "viewBox": "226 46 96 96"}
 ]
