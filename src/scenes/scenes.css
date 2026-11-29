@@ -616,7 +616,7 @@
 
 .cta-panes--1 { left: 17cqw; right: 17cqw; }
 .cta-panes--2 { grid-template-columns: 1fr 1fr; }
-.cta-panes--3 { grid-template-columns: 1.2fr 1fr 1fr; gap: 1.8cqw; bottom: 12cqh; }
+.cta-panes--3 { grid-template-columns: 1.4fr 1fr 1fr; gap: 1.8cqw; }
 
 .cta-pane {
   display: flex;
@@ -724,6 +724,14 @@
 
 .cta-steps--path .tap { white-space: normal; }
 
+/* One step that differs by app: a row per app, each led by its logo. */
+.cta-steps li.cta-split { flex-direction: column; align-items: stretch; gap: 0.8cqh; }
+.cta-split-row { display: flex; flex-wrap: nowrap; align-items: center; gap: 0.8cqh; white-space: nowrap; }
+.cta-split-row .tap { white-space: nowrap; }
+.cta-split-row:last-child { font-size: 2.7cqh; }
+.cta-split-row .cta-app { inline-size: 3.2cqh; block-size: 3.2cqh; }
+.cta-os .cta-app + .cta-app { margin-inline-start: -0.6cqh; }
+
 .cta-steps--path li::before {
   inline-size: 4.4cqh;
   block-size: 4.4cqh;
@@ -766,53 +774,11 @@
 .cta-brands dt { color: var(--ss-ink); }
 .cta-brands dd { margin: 0; }
 
-.cta-also {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.8cqh;
-  margin: auto 0 0;
-  padding-block-start: 1.6cqh;
-  border-block-start: 0.3cqh dashed #E6DED4;
-  font-size: 2.5cqh;
-  font-weight: 800;
-  color: var(--muted);
-}
-
-.cta-also .cta-app { inline-size: 3cqh; block-size: 3cqh; }
-.cta-also .tap { font-size: 2.3cqh; padding: 0.1cqh 1cqh 0.3cqh; border-width: 0.3cqh; color: var(--ss-ink); }
-
-.cta-footnote {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 4cqh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 1.4cqh;
-  margin: 0;
-  font-size: 3.4cqh;
-  font-weight: 800;
-  color: var(--ss-ink);
-}
-
-.cta-clock {
-  inline-size: 3.6cqh;
-  block-size: 3.6cqh;
-  border: 0.5cqh solid var(--l3);
-  border-radius: 50%;
-  background:
-    linear-gradient(var(--l3), var(--l3)) 50% 30% / 0.5cqh 35% no-repeat,
-    linear-gradient(var(--l3), var(--l3)) 65% 50% / 30% 0.5cqh no-repeat;
-}
-
 /* Entrances: header first, then panes left to right. */
 .scene--cta[data-active] .cta-head { animation: rise-in 0.6s var(--ease-out) both; }
 .scene--cta[data-active] .cta-pane { animation: rise-in 0.7s var(--ease-out) both; }
 .scene--cta[data-active] .cta-pane:nth-child(2) { animation-delay: 0.15s; }
 .scene--cta[data-active] .cta-pane:nth-child(3) { animation-delay: 0.3s; }
-.scene--cta[data-active] .cta-footnote { animation: fade-in 0.6s ease 0.6s both; }
 
 /* The game overview: three rising blocks. */
 .game-phones {
