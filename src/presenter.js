@@ -154,7 +154,15 @@ board.subscribe((state) => {
   text('control-connection', controlMessages[state.controlStatus] ?? '');
 });
 
-const voteUrl = new URL('./vote.html', location.href);
+// Phones can't open a localhost address. When the presenter runs locally with live (Firebase) voting, the
+// QR codes open the deployed pages instead; they join the same Firebase room, so votes and clicks still arrive.
+// Set VITE_PUBLIC_SITE to override the deployed address.
+const PUBLIC_SITE = import.meta.env?.VITE_PUBLIC_SITE?.trim() || 'https://khakis23.github.io/comm1010-presentation/';
+const LOCAL_HOST = /^(localhost|127(\.\d+){3}|\[::1\]|.+\.localhost)$/;
+const liveRemote = Boolean(import.meta.env?.VITE_FIREBASE_CONFIG?.trim()) && import.meta.env?.VITE_FIREBASE_EMULATORS !== '1';
+const phonePage = (path) => new URL(path, liveRemote && LOCAL_HOST.test(location.hostname) ? PUBLIC_SITE : location.href);
+
+const voteUrl = phonePage('./vote.html');
 if (board.room) voteUrl.searchParams.set('room', board.room);
 get('vote-link').href = voteUrl.href;
 try {
@@ -163,7 +171,7 @@ try {
   get('qr-status').textContent = 'QR code unavailable. Use the voting link.';
 }
 
-const clickerUrl = new URL('./clicker.html', location.href);
+const clickerUrl = phonePage('./clicker.html');
 clickerUrl.searchParams.set('room', board.room);
 clickerUrl.hash = new URLSearchParams({ control: board.controlKey }).toString();
 get('clicker-link').href = clickerUrl.href;
