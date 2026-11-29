@@ -15,7 +15,7 @@
 
       <form id="vote-form">
         <fieldset class="stepper" data-action="locked">
-          <legend>Apps locked behind Face ID or Secure Folder (+1 point each)</legend>
+          <legend>Level 1: apps locked or hidden (+1 point each)</legend>
           <div class="stepper-controls">
             <button type="button" data-step="-1" aria-label="Remove a locked app" aria-describedby="count-locked" disabled>−</button>
             <span id="count-locked" class="stepper-value" data-count>0</span>
@@ -24,16 +24,16 @@
         </fieldset>
 
         <fieldset class="stepper" data-action="fasted">
-          <legend>Apps deleted for a 7-day fast (+3 points each)</legend>
+          <legend>Level 2: apps deleted (+3 points each)</legend>
           <div class="stepper-controls">
-            <button type="button" data-step="-1" aria-label="Remove an app from the 7-day fast" aria-describedby="count-fasted" disabled>−</button>
+            <button type="button" data-step="-1" aria-label="Remove a deleted app" aria-describedby="count-fasted" disabled>−</button>
             <span id="count-fasted" class="stepper-value" data-count>0</span>
-            <button type="button" data-step="1" aria-label="Add an app to the 7-day fast" aria-describedby="count-fasted" disabled>+</button>
+            <button type="button" data-step="1" aria-label="Add a deleted app" aria-describedby="count-fasted" disabled>+</button>
           </div>
         </fieldset>
 
         <fieldset class="stepper" data-action="deleted">
-          <legend>Accounts permanently deleted (+7 points each)</legend>
+          <legend>Level 3: accounts deleted (+10 points each)</legend>
           <div class="stepper-controls">
             <button type="button" data-step="-1" aria-label="Remove a deleted account" aria-describedby="count-deleted" disabled>−</button>
             <span id="count-deleted" class="stepper-value" data-count>0</span>

@@ -50,7 +50,7 @@ npm run dev
 1. Open `http://localhost:5173/` in your main browser window.
 2. Open the paired clicker link in a second tab and use **Next** to start presenting and reach the **Action and Telemetry Hub** at Station 15.
 3. Open the voting link in another tab. Press `R` on the presenter to start a fresh round.
-4. In the voter tab, increment actions (+1, +3, +7) and click **Submit Points to the Board**. The tally updates in the hub.
+4. In the voter tab, increment actions (+1, +3, +10) and click **Submit Points to the Board**. The tally updates in the hub.
 
 For cross-device rehearsal, configure Firebase and publish the database rules. See [.agents/WORKFLOW.md](.agents/WORKFLOW.md).
 
@@ -73,9 +73,9 @@ For cross-device rehearsal, configure Firebase and publish the database rules. S
 
 | Action | Points | Impact |
 | :--- | :---: | :--- |
-| **Biometric Isolation** | +1 | App locked behind Face ID / Secure Folder; breaks subconscious muscle-memory loops. |
-| **7-Day Deletion** | +3 | Full device app removal; eliminates daily proximity triggers. |
-| **Account Termination** | +7 | Permanent account purge; total reclamation of attention capital. |
+| **Level 1: Add Friction** | +1 | Lock or hide an app behind Face ID, Private space or Secure Folder. |
+| **Level 2: Add a Hurdle** | +3 | Delete a social media app from the phone; the account stays. |
+| **Level 3: Freedom** | +10 | Delete a social media account. |
 
 ---
 

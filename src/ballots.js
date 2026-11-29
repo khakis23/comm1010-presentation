@@ -1,9 +1,11 @@
-export const ACTIONS = { locked: 1, fasted: 3, deleted: 7 };
+// Keys stay stable for the database rules: locked = Level 1 (lock an app), fasted = Level 2 (delete an app),
+// deleted = Level 3 (delete an account).
+export const ACTIONS = { locked: 1, fasted: 3, deleted: 10 };
 export const ACTION_NAMES = Object.keys(ACTIONS);
 export const MAX_COUNT = 10;
 export const INITIAL_ROUND = 'initial';
 export const GOAL = 20;
-export const SIMULATION_TARGET = 31;
+export const SIMULATION_TARGET = 37;
 export const EMPTY_BALLOT = Object.freeze({ locked: 0, fasted: 0, deleted: 0 });
 
 export function score(ballot) {

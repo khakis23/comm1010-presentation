@@ -8,11 +8,11 @@ import {
 test('applies the action weights to both a ballot and the board', () => {
   const first = { locked: 2, fasted: 1, deleted: 1 };
   const second = { locked: 3, fasted: 2, deleted: 0 };
-  assert.equal(score(first), 12);
+  assert.equal(score(first), 15);
   assert.deepEqual(tally([first, second, EMPTY_BALLOT, null]), {
     counts: { locked: 5, fasted: 3, deleted: 1 },
     voters: 2,
-    points: 21,
+    points: 24,
   });
 });
 

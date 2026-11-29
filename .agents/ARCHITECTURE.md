@@ -14,7 +14,7 @@ Vite builds three independent HTML entry points with shared wireframe styles and
 
 ## Ballots and rounds
 
-A ballot contains integer counts `locked`, `fasted` and `deleted`, each from 0 to 10. A valid ballot records at least one action. The corresponding point weights are 1, 3 and 7. The board derives points, voter count and per-action totals from ballots. Each reset starts a fresh round and makes earlier votes ineligible for that round.
+A ballot contains integer counts `locked`, `fasted` and `deleted`, each from 0 to 10. A valid ballot records at least one action. They record Level 1 (lock or hide an app), Level 2 (delete an app) and Level 3 (delete an account), worth 1, 3 and 10 points. The board derives points, voter count and per-action totals from ballots. Each reset starts a fresh round and makes earlier votes ineligible for that round.
 
 `src/sync.js` exposes a snapshot subscription plus submission, simulation and reset operations. Its journal uses separate localStorage keys per room, round and ballot, with storage events and BroadcastChannel for cross-tab updates. When durable browser storage is unavailable, the open tab keeps its state in memory. Web Locks serialize local submissions where supported.
 
