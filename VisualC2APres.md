@@ -1,44 +1,45 @@
 # Take Back Control
 
-**Call to action:** Add friction to at least one social media app today: hide it, delete it, or delete the account.
+#### Add friction to at least one social media app today: hide it, delete it, or delete the account.
+
+---
 
 ## Introduction 
 
-
-[SECTION: GOOD MORNING]
+[SECTION: Good morning]
 This morning, I’d like to talk to you about social media—Instagram, Facebook, Snapchat, TikTok, even YouTube—and how it has silently hijacked our mental capacity and left us exhausted without us even noticing. Today, I am going to ask you to take back control from these predatory companies ~~in just a few minutes~~. To show you why, let me introduce you to two completely normal people just like us: Jack and Jill.
-[SECTION: MEET JACK & JILL (waiving animation)]
+[SECTION: Meet Jack and Jill]
 On paper, they’re both doing everything right. Both are full-time students, have part-time jobs, and big aspirations, yet one small difference sets them completely apart. 
 
 ## Before
 
 ### Jack
-[SECTION: JACK INTRO]
+[SECTION: Jack]
 Let’s talk about Jack first. As a STEM student, an avid trail runner, and someone living with his long-term partner, Jack lives a balanced, typical life. He has a solid circle of close friends, and his family doesn’t live too far away. 
 
-[SECTION: JACK SOCIAL MEDIA]
+[SECTION: Jack and social media]
 Like most of us, Jack uses social media normally—nobody would look at him and call him addicted to his phone. He and his partner often share photos together on Instagram after big events or fun dates. After a long trail run or hike, Jack always posts his activity on Strava—often with a great view from the climb. He’s fully engaged when hanging out with friends, only pulling out Instagram or Facebook in dead time, like waiting in line for a burrito. After a long day of classes and a shift at work, he often plops down on the couch to doomscroll Reels or TikTok.
 
-[SECTION: JACK FATIGUED — simple]
-Lately, though, Jack has been carrying a low hum of anxiety and mental fatigue he can’t quite explain. He blames his schedule—extra hours at work, upcoming finals, and stress over AI shaking up his future career. [SECTION: JACK’S FATIGUE LOOP — jack running, scrolling on the couch, and jack fatigued, in a visual loop, lightly spinning] So he goes for a long run to try to reset, and spends his evening on the couch scrolling to decompress. Yet the next morning, he still lacks motivation and feels scattered and restless. He thinks about texting a buddy to hang out—maybe that’ll help him reset—but he hesitates because they haven’t talked in a while and that friend has been posting nonstop about a new group of friends. Jack feels small and alone, even though nothing in his life is broken; he’s completely normal.
+[SECTION: Jack is worn out]
+Lately, though, Jack has been carrying a low hum of anxiety and mental fatigue he can’t quite explain. He blames his schedule—extra hours at work, upcoming finals, and stress over AI shaking up his future career. [SECTION: Run, scroll, repeat] So he goes for a long run to try to reset, and spends his evening on the couch scrolling to decompress. Yet the next morning, he still lacks motivation and feels scattered and restless. He thinks about texting a buddy to hang out—maybe that’ll help him reset—but he hesitates because they haven’t talked in a while and that friend has been posting nonstop about a new group of friends. Jack feels small and alone, even though nothing in his life is broken; he’s completely normal.
 
 
 ### Points & Facts
 
 #### Meta
-So why is Jack feeling so drained despite doing nothing wrong? ~~It is because companies like Meta spend endless amounts of money to intentionally make you feel this way.~~ [SECTION: EVIL COMPANY] **[It’s because companies like Meta pour billions into keeping you hooked—even knowing what it does to your head. (I DONT LIKE THIS SENTANCE, IT SOUNDS CHILDISH)]** In 2020, Meta’s own internal chats revealed researchers saying things like: 
+So why is Jack feeling so drained despite doing nothing wrong? ~~It is because companies like Meta spend endless amounts of money to intentionally make you feel this way.~~ [SECTION: Meta's own researchers] **[It’s because companies like Meta pour billions into keeping you hooked—even knowing what it does to your head. (I DONT LIKE THIS SENTANCE, IT SOUNDS CHILDISH)]** In 2020, Meta’s own internal chats revealed researchers saying things like: 
 - "Oh my gosh y'all, IG is a drug... We're basically pushers..."
 …and…
 - "We are causing Reward Deficit Disorder because people are binging on IG so much they can't feel reward anymore... like their reward tolerance is so high."
 
 #### Strava
-Even “_good_” social media like Strava has proven negative consequences on the brain. [SECTION: FADING IMAGE] Psychologist Linda Henkel coined the “photo-taking impairment effect,” showing that simply worrying about framing a photo actively reduces your ability to remember the details of what you actually saw.
+Even “_good_” social media like Strava has proven negative consequences on the brain. [SECTION: The photo-taking impairment effect] Psychologist Linda Henkel coined the “photo-taking impairment effect,” showing that simply worrying about framing a photo actively reduces your ability to remember the details of what you actually saw.
 
 [TRANSITION]
 Memory and mental recall don’t just stop there...
 
 #### Short Form vs. Long Form Memory Live Experiment
-[SECTION: MEMORY EXPERIMENT — very minimal so the audience is most focused on me speaking] 
+[SECTION: Name your last three videos] 
 Let’s try a quick experiment right here in this room.
 
 How many of you watch TikTok, Instagram Reels, or YouTube Shorts? Can you name the last 3 videos you watched? I bet that’s difficult, even if you doom-scrolled this morning.
@@ -58,8 +59,8 @@ The average American spends about 2.5 hours per day on social media. Some of you
 
 #### Jill
 
-Now let’s talk about Jill. [SECTION: JILL — try-pane (same style as before) for good grades, hanging out with family/friends, working a job] On paper, she has the exact same person as Jack—good grades, a seasonal internship, close friends, family, a partner, and normal ups and downs. However, unlike Jack, Jill doesn’t carry that ever-looming anxiety. She doesn’t get FOMO; in fact, she feels closer to her friends and enjoys her hobbies more than before. [SECTION: JILL HAPPY — simple] Every day she feels like she’s doing less, yet her grades, her employer, and her social life prove she’s accomplishing more than ever. The only difference? A few years ago, when Jill hit burnout, she walked away from social media completely—and that one choice changed everything.
-[SECTION: NO SCOIAL MEDIA]
+Now let’s talk about Jill. [SECTION: Jill] On paper, she has the exact same person as Jack—good grades, a seasonal internship, close friends, family, a partner, and normal ups and downs. However, unlike Jack, Jill doesn’t carry that ever-looming anxiety. She doesn’t get FOMO; in fact, she feels closer to her friends and enjoys her hobbies more than before. [SECTION: Jill is doing great] Every day she feels like she’s doing less, yet her grades, her employer, and her social life prove she’s accomplishing more than ever. The only difference? A few years ago, when Jill hit burnout, she walked away from social media completely—and that one choice changed everything.
+[SECTION: She walked away from social media]
 
 
 ### Personal Story: Jack —> Jill
@@ -93,7 +94,8 @@ Now let’s see how we did as a class. Scan this QR code to open an anonymous po
 Thank you for listening and participating!
 
 ---
-# References
+
+## References
 
 - *"We're basically pushers": Court filing alleges staff at social media giants compared their platforms to drugs.* (2025, November 22). POLITICO. https://www.yahoo.com/news/articles/basically-pushers-court-filing-alleges-042657474.html
 - Henkel, L. A. (2014). Point-and-shoot memories: The influence of taking photos on memory for a museum tour. *Psychological Science, 25*(2), 396–402. https://doi.org/10.1177/0956797613504438
