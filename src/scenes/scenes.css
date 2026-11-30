@@ -1068,17 +1068,31 @@
 }
 
 .nosm-app {
+  display: grid;
+  place-items: center;
   inline-size: var(--tile);
   aspect-ratio: 1;
   border-radius: 27%;
 }
 
+/* Each app keeps the same app shape; a few get one simple white shape in the middle. */
+.nosm-app i { display: block; }
+
 .nosm-app--ig { background: linear-gradient(135deg, #F9CE34, #EE2A7B 55%, #6228D7); }
-.nosm-app--tt { background: #111111; box-shadow: inset 1.6cqh 0 0 #25F4EE, inset -1.6cqh 0 0 #FE2C55; }
-.nosm-app--sc { background: #FFFC00; outline: 1cqh solid var(--ss-ink); outline-offset: -1cqh; }
-.nosm-app--fb { background: #1877F2; border-radius: 50%; }
+.nosm-app--ig i { inline-size: 56%; aspect-ratio: 1; border: 1.4cqh solid #FFFFFF; border-radius: 30%; }
+
+.nosm-app--tt { background: #111111; box-shadow: inset 1cqh 0 0 #25F4EE, inset -1cqh 0 0 #FE2C55; }
+
+.nosm-app--sc { background: #FFFC00; }
+.nosm-app--sc i { inline-size: 48%; aspect-ratio: 1; border-radius: 50%; background: #FFFFFF; }
+
+.nosm-app--fb { background: #1877F2; }
+
 .nosm-app--yt { background: #FF0000; }
+.nosm-app--yt i { inline-size: 0; block-size: 0; translate: 10% 0; border-style: solid; border-width: 3.4cqh 0 3.4cqh 5.6cqh; border-color: transparent transparent transparent #FFFFFF; }
+
 .nosm-app--st { background: #FC4C02; }
+.nosm-app--st i { inline-size: 0; block-size: 0; translate: 0 -8%; border-style: solid; border-width: 0 3.6cqh 5.4cqh; border-color: transparent transparent #FFFFFF; }
 
 .scene--nosm[data-active] .nosm-row { animation: rise-in 0.8s var(--ease-out) both; }
 .scene--nosm[data-active] .nosm-app { animation: app-vanish 0.5s cubic-bezier(0.5, -0.4, 0.7, 0.4) calc(1.6s + var(--i) * 0.6s) both; }
@@ -1277,7 +1291,7 @@
 }
 
 .cta-app--ig { background: linear-gradient(135deg, #F9CE34, #EE2A7B 55%, #6228D7); }
-.cta-app--fb { background: #1877F2; border-radius: 50%; }
+.cta-app--fb { background: #1877F2; }
 .cta-app--tt { background: #111111; box-shadow: inset 0.5cqh 0 0 #25F4EE, inset -0.5cqh 0 0 #FE2C55; }
 .cta-app--sc { background: #FFFC00; outline: 0.3cqh solid var(--ss-ink); outline-offset: -0.3cqh; }
 
