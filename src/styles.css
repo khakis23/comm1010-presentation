@@ -227,7 +227,9 @@ button {
 }
 
 .station[data-visit="past"] {
-  opacity: 0.34;
+  /* Visited slides fade out as the camera leaves them. With zooms and swoops in the deck, a dimmed past
+     slide could sit inside or across the current one. */
+  opacity: 0;
 }
 
 .station[data-active] {
