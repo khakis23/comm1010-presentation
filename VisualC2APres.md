@@ -50,7 +50,7 @@ Now, how many of you watch YouTube videos? Can you name the last 3 videos you wa
 Speaking of endlessly doomscrolling...
 
 #### Time Slide Comparison
-[DISPLAY SLIDER SET TO 2.2 HOURS]
+[SECTION: Your time on social media]
 Worldwide, the average internet user spends just over 2 hours per day—about 2 hours and 21 minutes—on social media. Some of you spend less, and some spend more. Would anyone be willing to share roughly how many hours a day they spend on social media?
 [MOVE SLIDER TO AUDIENCE #]
 
@@ -89,7 +89,7 @@ Level 3 is ultimate freedom—and yes, it’s a big step. If you’re ready to t
 
 [SECTION: Scan to log your points]
 Now let’s see how we did as a class. Scan this QR code to open an anonymous poll and submit your points right now.
-[SHOW RESULTS — add colors for the level people did in the final result bar (20 is goal)]
+[SECTION: Scan to log your points]
 
 Thank you for listening and participating!
 
