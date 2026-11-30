@@ -998,30 +998,6 @@
 
 .time-slider:focus-visible { outline: 0.4cqh solid var(--coral); outline-offset: 0.6cqh; border-radius: 1cqh; }
 
-/* Sixty squares, one per year from 20 to 80; each fills by how much of that year the hours add up to. */
-.time-life {
-  display: grid;
-  grid-template-columns: repeat(20, 1fr);
-  gap: 0.8cqh;
-  inline-size: 70cqw;
-}
-
-.time-life span {
-  aspect-ratio: 1;
-  border-radius: 0.8cqh;
-  background:
-    linear-gradient(var(--coral), var(--coral)) left / calc(clamp(0, var(--years) - var(--i), 1) * 100%) 100% no-repeat,
-    #ECE4DA;
-  transition: background-size 0.25s ease;
-}
-
-.time-note {
-  margin: -1cqh 0 0;
-  font-size: 2.4cqh;
-  font-weight: 800;
-  color: var(--muted);
-}
-
 .scene--time[data-active] .time-panel { animation: rise-in 0.8s var(--ease-out) both; }
 
 /* ---------- Jill: tri-pane, happy, and no social media ---------- */

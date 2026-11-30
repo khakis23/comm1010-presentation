@@ -199,8 +199,8 @@ board.onCommand((command) => {
       break;
     case 'simulate': startSimulation(); break;
     case 'reset': resetBoard(); break;
-    case 'up': nudgeTime(0.5); break;
-    case 'down': nudgeTime(-0.5); break;
+    case 'up': nudgeTime(0.25); break;
+    case 'down': nudgeTime(-0.25); break;
   }
 });
 
@@ -258,7 +258,7 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
-// Time slide: hours a day on social media, shown as years of life from age 20 to 80 (hours / 24 of 60 years).
+// Time slide: hours a day on social media, shown as years of the next 60 years (hours / 24 of 60).
 const timeSlider = get('time-hours');
 const timeStation = get('station-29');
 const oneDecimal = (number) => number.toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 2 });
@@ -268,7 +268,6 @@ function renderTime() {
   timeSlider.setAttribute('aria-valuetext', `${oneDecimal(hours)} hours a day, ${oneDecimal(years)} years of life`);
   get('time-hours-value').value = oneDecimal(hours);
   get('time-years').value = oneDecimal(years);
-  get('time-life').style.setProperty('--years', String(years));
 }
 timeSlider.addEventListener('input', renderTime);
 // After a mouse drag, hand the keyboard back so Left/Right keep changing slides.
@@ -283,7 +282,7 @@ document.addEventListener('keydown', (event) => {
   if (event.target === timeSlider || (event.key !== 'ArrowUp' && event.key !== 'ArrowDown')) return;
   if (!timeStation.hasAttribute('data-active')) return;
   event.preventDefault();
-  nudgeTime(event.key === 'ArrowUp' ? 0.5 : -0.5);
+  nudgeTime(event.key === 'ArrowUp' ? 0.25 : -0.25);
 });
 renderTime();
 
