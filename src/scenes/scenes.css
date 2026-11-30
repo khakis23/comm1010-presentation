@@ -1072,11 +1072,11 @@
   50% { transform: translateY(-1.5%); }
 }
 
-/* No social media: a row of app blocks in each app's own colors, with a rough version of its mark.
-   They disappear one by one, left to right, and the row is left empty. Plays once. */
+/* No social media: plain app blocks in the same style as the Level 3 instruction slide (no logos, just each
+   app's colors), plus YouTube and Strava. They disappear one by one, left to right. Plays once. */
 .scene--nosm {
   --paper: #FBF6F0;
-  --tile: 17cqh;
+  --tile: 16cqh;
 }
 
 .scene--nosm .scene-canvas { background: radial-gradient(60% 50% at 50% 0%, #FFFFFF 0%, transparent 70%), var(--paper); }
@@ -1086,50 +1086,23 @@
   left: 50%;
   top: 50%;
   display: flex;
+  align-items: center;
   gap: 4.4cqh;
   translate: -50% -50%;
 }
 
 .nosm-app {
-  position: relative;
-  display: grid;
-  place-items: center;
   inline-size: var(--tile);
   aspect-ratio: 1;
-  border-radius: 26%;
-  box-shadow: 0 1.4cqh 3cqh rgb(38 50 56 / 0.15);
+  border-radius: 27%;
 }
 
-.nosm-app i { position: relative; display: block; }
-
-/* Instagram: gradient, white rounded square, lens and dot. */
-.nosm-app--ig { background: radial-gradient(circle at 30% 107%, #FDF497 0%, #FD5949 45%, #D6249F 60%, #285AEB 90%); }
-.nosm-app--ig i { inline-size: 58%; aspect-ratio: 1; border: 1.3cqh solid #FFFFFF; border-radius: 30%; }
-.nosm-app--ig i::before { content: ""; position: absolute; inset: 22%; border: 1.3cqh solid #FFFFFF; border-radius: 50%; }
-.nosm-app--ig i::after { content: ""; position: absolute; top: 9%; right: 9%; inline-size: 1.4cqh; aspect-ratio: 1; border-radius: 50%; background: #FFFFFF; }
-
-/* TikTok: black, with its cyan and red edges. */
-.nosm-app--tt { background: #111111; box-shadow: inset 1cqh 0 0 #25F4EE, inset -1cqh 0 0 #FE2C55, 0 1.4cqh 3cqh rgb(38 50 56 / 0.15); }
-.nosm-app--tt i { inline-size: 46%; block-size: 58%; }
-.nosm-app--tt i::before { content: ""; position: absolute; left: 50%; top: 0; inline-size: 1.9cqh; block-size: 78%; border-radius: 1cqh; background: #FFFFFF; box-shadow: 1.6cqh 0.4cqh 0 -0.4cqh #FFFFFF; }
-.nosm-app--tt i::after { content: ""; position: absolute; left: 4%; bottom: 0; inline-size: 58%; aspect-ratio: 1; border-radius: 50%; background: #FFFFFF; }
-
-/* Snapchat: yellow with a white blob. */
-.nosm-app--sc { background: #FFFC00; }
-.nosm-app--sc i { inline-size: 56%; aspect-ratio: 1 / 1.05; border: 0.7cqh solid #263238; border-radius: 50% 50% 38% 38%; background: #FFFFFF; }
-
-/* Facebook: blue with a white f-like bar. */
-.nosm-app--fb { background: #1877F2; overflow: hidden; }
-.nosm-app--fb i { inline-size: 24%; block-size: 64%; translate: 10% 18%; border-left: 2cqh solid #FFFFFF; border-top: 2cqh solid #FFFFFF; border-top-left-radius: 2.4cqh; }
-.nosm-app--fb i::after { content: ""; position: absolute; left: -110%; top: 28%; inline-size: 210%; block-size: 2cqh; background: #FFFFFF; }
-
-/* YouTube: red with a white play triangle. */
+.nosm-app--ig { background: linear-gradient(135deg, #F9CE34, #EE2A7B 55%, #6228D7); }
+.nosm-app--tt { background: #111111; box-shadow: inset 1.6cqh 0 0 #25F4EE, inset -1.6cqh 0 0 #FE2C55; }
+.nosm-app--sc { background: #FFFC00; outline: 1cqh solid var(--ss-ink); outline-offset: -1cqh; }
+.nosm-app--fb { background: #1877F2; border-radius: 50%; }
 .nosm-app--yt { background: #FF0000; }
-.nosm-app--yt i { inline-size: 0; block-size: 0; translate: 12% 0; border-style: solid; border-width: 3.2cqh 0 3.2cqh 5.4cqh; border-color: transparent transparent transparent #FFFFFF; }
-
-/* Strava: orange with a white mountain chevron. */
 .nosm-app--st { background: #FC4C02; }
-.nosm-app--st i { inline-size: 62%; aspect-ratio: 1.3; background: #FFFFFF; clip-path: polygon(0 100%, 34% 20%, 52% 62%, 64% 40%, 100% 100%, 82% 100%, 64% 66%, 52% 88%, 34% 48%, 18% 100%); }
 
 .scene--nosm[data-active] .nosm-row { animation: rise-in 0.8s var(--ease-out) both; }
 .scene--nosm[data-active] .nosm-app { animation: app-vanish 0.5s cubic-bezier(0.5, -0.4, 0.7, 0.4) calc(1.6s + var(--i) * 0.6s) both; }
