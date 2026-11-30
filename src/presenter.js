@@ -199,6 +199,8 @@ board.onCommand((command) => {
       break;
     case 'simulate': startSimulation(); break;
     case 'reset': resetBoard(); break;
+    case 'up': nudgeTime(0.5); break;
+    case 'down': nudgeTime(-0.5); break;
   }
 });
 
@@ -271,13 +273,17 @@ function renderTime() {
 timeSlider.addEventListener('input', renderTime);
 // After a mouse drag, hand the keyboard back so Left/Right keep changing slides.
 timeSlider.addEventListener('pointerup', () => timeSlider.blur());
-// Up/Down set the slider on its slide without clicking it.
-document.addEventListener('keydown', (event) => {
-  if (!timeStation.hasAttribute('data-active') || event.target === timeSlider) return;
-  if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return;
-  event.preventDefault();
-  timeSlider.value = String(timeSlider.valueAsNumber + (event.key === 'ArrowUp' ? 0.5 : -0.5));
+// The clicker's +/- buttons and the Up/Down keys move the slider, but only while its slide is showing.
+function nudgeTime(delta) {
+  if (!timeStation.hasAttribute('data-active')) return;
+  timeSlider.value = String(timeSlider.valueAsNumber + delta);
   renderTime();
+}
+document.addEventListener('keydown', (event) => {
+  if (event.target === timeSlider || (event.key !== 'ArrowUp' && event.key !== 'ArrowDown')) return;
+  if (!timeStation.hasAttribute('data-active')) return;
+  event.preventDefault();
+  nudgeTime(event.key === 'ArrowUp' ? 0.5 : -0.5);
 });
 renderTime();
 

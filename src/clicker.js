@@ -28,6 +28,9 @@ sync.subscribe(({ station, status, controlStatus }) => {
   text(connection, paired ? (messages[connectionStatus] ?? messages.error) : 'Open the paired clicker link from the presenter stage.');
   text(stationLabel, station ? `Station ${station.index} / ${station.total} · ${station.title}` : 'Waiting for the presenter…');
 
+  // The slider buttons only appear while the time slide is showing.
+  get('clicker-slider').hidden = station?.title !== 'Your time on social media';
+
   for (const button of commands) {
     button.disabled = !ready;
     // Next stays live on the last station: it may still have beats (the results reveal), and the

@@ -1,5 +1,6 @@
 export const COMMAND_LIFETIME = 10_000;
-const commands = new Set(['next', 'prev', 'simulate', 'reset']);
+// up/down nudge the time slider from the phone.
+const commands = new Set(['next', 'prev', 'simulate', 'reset', 'up', 'down']);
 
 export function validCommand(command) {
   return commands.has(command);
