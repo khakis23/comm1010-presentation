@@ -27,13 +27,13 @@ Lately, though, Jack has been carrying a low hum of anxiety and mental fatigue h
 ### Points & Facts
 
 #### Meta
-So why is Jack feeling so drained despite doing nothing wrong? ~~It is because companies like Meta spend endless amounts of money to intentionally make you feel this way.~~ [SECTION: Meta's own researchers] **[It’s because companies like Meta pour billions into keeping you hooked—even knowing what it does to your head. (I DONT LIKE THIS SENTANCE, IT SOUNDS CHILDISH)]** In 2020, Meta’s own internal chats revealed researchers saying things like: 
+So why is Jack feeling so drained despite doing nothing wrong? ~~It is because companies like Meta spend endless amounts of money to intentionally make you feel this way.~~ [SECTION: Meta's own researchers] **[It’s because companies like Meta pour billions into keeping you hooked—even knowing what it does to your head. (I DONT LIKE THIS SENTANCE, IT SOUNDS CHILDISH)]** Internal Meta chats unsealed in court filings revealed researchers saying things like: 
 - "Oh my gosh y'all, IG is a drug... We're basically pushers..."
 …and…
 - "We are causing Reward Deficit Disorder because people are binging on IG so much they can't feel reward anymore... like their reward tolerance is so high."
 
 #### Strava
-Even “_good_” social media like Strava has proven negative consequences on the brain. [SECTION: The photo-taking impairment effect] Psychologist Linda Henkel coined the “photo-taking impairment effect,” showing that simply worrying about framing a photo actively reduces your ability to remember the details of what you actually saw.
+Even “_good_” social media like Strava has proven negative consequences on the brain. [SECTION: The photo-taking impairment effect] Psychologist Linda Henkel coined the “photo-taking impairment effect,” showing that snapping quick point-and-shoot photos actively reduces your ability to remember the details of what you actually saw.
 
 [TRANSITION]
 Memory and mental recall don’t just stop there...
@@ -50,8 +50,8 @@ Now, how many of you watch YouTube videos? Can you name the last 3 videos you wa
 Speaking of endlessly doomscrolling...
 
 #### Time Slide Comparison
-[DISPLAY SLIDER SET TO 2.5 HOURS]
-The average American spends about 2.5 hours per day on social media. Some of you spend less, and some spend more. Would anyone be willing to share roughly how many hours a day they spend on social media?
+[DISPLAY SLIDER SET TO 2.2 HOURS]
+Worldwide, the average internet user spends just over 2 hours per day—about 2 hours and 21 minutes—on social media. Some of you spend less, and some spend more. Would anyone be willing to share roughly how many hours a day they spend on social media?
 [MOVE SLIDER TO AUDIENCE #]
 
 
@@ -97,8 +97,8 @@ Thank you for listening and participating!
 
 ## References
 
-- *"We're basically pushers": Court filing alleges staff at social media giants compared their platforms to drugs.* (2025, November 22). POLITICO. https://www.yahoo.com/news/articles/basically-pushers-court-filing-alleges-042657474.html
+- Lecher, C. (2026, January 30). *"We're basically pushers:" How a battle over kids on social media is unfolding in two California courtrooms*. The Markup. https://themarkup.org/privacy/2026/01/30/were-basically-pushers-how-a-battle-over-kids-on-social-media-is-unfolding-in-two-california-courtrooms
 - Henkel, L. A. (2014). Point-and-shoot memories: The influence of taking photos on memory for a museum tour. *Psychological Science, 25*(2), 396–402. https://doi.org/10.1177/0956797613504438
-- Chiossi, F., Haliburton, L., Ou, C., Butz, A., & Schmidt, A. (2023). Short-form videos degrade our capacity to retain intentions: Effect of context switching on prospective memory. In *Proceedings of the 2023 CHI Conference on Human Factors in Computing Systems* (pp. 1–14). ACM. https://doi.org/10.1145/3544548.3580778
-- Kemp, S. (2025). *Digital 2025: The United States of America*. DataReportal. https://datareportal.com/reports/digital-2025-united-states-of-america
-- Office of the Surgeon General. (2023). *Social media and youth mental health: The U.S. Surgeon General's advisory*. U.S. Department of Health and Human Services. https://www.hhs.gov/sites/default/files/sg-youth-mental-health-social-media-advisory.pdf
+- Chiossi, F., Haliburton, L., Ou, C., Butz, A. M., & Schmidt, A. (2023). Short-form videos degrade our capacity to retain intentions: Effect of context switching on prospective memory. In *Proceedings of the 2023 CHI Conference on Human Factors in Computing Systems* (pp. 1–15). ACM. https://doi.org/10.1145/3544548.3580778
+- Kemp, S. (2025). *Digital 2025: Global overview report*. DataReportal. https://datareportal.com/reports/digital-2025-global-overview-report
+- Office of the Surgeon General. (2023). *Social media and youth mental health: The U.S. Surgeon General's advisory*. U.S. Department of Health and Human Services. https://www.ncbi.nlm.nih.gov/books/NBK594758/
