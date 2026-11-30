@@ -258,13 +258,13 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
-// Time slide: hours a day on social media, shown as years of the next 60 years (hours / 24 of 60).
+// Time slide: hours a day on social media, shown as years of a lifetime online, age 13 to 80 (hours / 24 of 67 years).
 const timeSlider = get('time-hours');
 const timeStation = get('station-29');
 const oneDecimal = (number) => number.toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 2 });
 function renderTime() {
   const hours = timeSlider.valueAsNumber;
-  const years = hours * 60 / 24;
+  const years = hours * 67 / 24;
   timeSlider.setAttribute('aria-valuetext', `${oneDecimal(hours)} hours a day, ${oneDecimal(years)} years of life`);
   get('time-hours-value').value = oneDecimal(hours);
   get('time-years').value = oneDecimal(years);
