@@ -797,6 +797,93 @@
 
 .scene--chat[data-active] .chat-head { animation: fade-in 0.8s ease both; }
 
+/* ---------- Strava: through the viewfinder ---------- */
+/* The phone's screen is a window onto the same art, aligned exactly, so it shows the same view. After the phone
+   rises in, the real view outside it loses its details one by one and drains to gray. Plays once, then holds. */
+
+.scene--strava {
+  --paper: #FBF6F0;
+  --px: 38cqw;
+  --py: 9cqh;
+  --pw: 21cqw;
+  --ph: 82cqh;
+  --pb: 1.2cqh;
+}
+
+.scene--strava .scene-canvas { background: var(--paper); }
+
+.strava-bg,
+.strava-screen-art {
+  position: absolute;
+  inline-size: 100cqw;
+  block-size: 100cqh;
+}
+
+.strava-bg { inset: 0; }
+
+.scene .strava-bg > svg,
+.scene .strava-screen-art > svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.strava-phone {
+  position: absolute;
+  left: var(--px);
+  top: var(--py);
+  inline-size: var(--pw);
+  block-size: var(--ph);
+  border: var(--pb) solid var(--ss-ink);
+  border-radius: 4.6cqh;
+  background: #FFFFFF;
+  box-shadow: 0 2cqh 5cqh rgb(38 50 56 / 0.25);
+  overflow: hidden;
+}
+
+/* A small speaker notch. */
+.strava-phone::after {
+  content: "";
+  position: absolute;
+  top: 1.4cqh;
+  left: 50%;
+  inline-size: 28%;
+  block-size: 1.6cqh;
+  border-radius: 1cqh;
+  background: var(--ss-ink);
+  translate: -50% 0;
+}
+
+.strava-screen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* Undo the phone's offset (and its border) so the screen lines up with the view behind it. */
+.strava-screen-art {
+  left: calc(-1 * (var(--px) + var(--pb)));
+  top: calc(-1 * (var(--py) + var(--pb)));
+}
+
+.scene--strava[data-active] .strava-phone { animation: phone-raise 0.9s var(--ease-out) 1.2s both; }
+
+@keyframes phone-raise {
+  from { opacity: 0; transform: translateY(12cqh) scale(0.94); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Outside the phone, details drop away, then the color drains. */
+.scene--strava[data-active] .strava-bg [data-layer="deer"] { animation: detail-fade 0.9s ease 2.4s both; }
+.scene--strava[data-active] .strava-bg [data-layer="plants"] { animation: detail-fade 0.9s ease 2.9s both; }
+.scene--strava[data-active] .strava-bg [data-layer="rock"] { animation: detail-fade 0.9s ease 3.3s both; }
+.scene--strava[data-active] .strava-bg [data-layer="trees"] { animation: detail-fade 1s ease 3.8s both; }
+.scene--strava[data-active] .strava-bg [data-layer="sun"] { animation: detail-fade 1s ease 4.3s both; }
+.scene--strava[data-active] .strava-bg [data-layer="background-complete"] { animation: detail-fade 1s ease 4.7s both; }
+.scene--strava[data-active] .strava-bg { animation: view-drain 1.6s ease 5.1s both; }
+
+@keyframes detail-fade { to { opacity: 0.1; } }
+@keyframes view-drain { to { filter: grayscale(1); opacity: 0.45; } }
+
 /* ---------- Call to action ---------- */
 /* From here the slides are the focus, not a backdrop: words are allowed, but only the exact button labels and
    numbers people need. Every level slide shares one header (badge, name, points) and one color. */
