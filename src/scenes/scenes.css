@@ -9,6 +9,7 @@
 @property --ss-gray { syntax: '<color>'; inherits: true; initial-value: #C7CDD0; }
 @property --ss-paper { syntax: '<color>'; inherits: true; initial-value: #FFFFFF; }
 @property --vignette { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --coral-soft { syntax: '<color>'; inherits: true; initial-value: #FDE7E1; }
 
 .scene {
   --ink: #1E2427;
@@ -27,7 +28,7 @@
   font-family: "Nunito", "Avenir Next", "Segoe UI", system-ui, sans-serif;
   transition:
     --paper 2.8s ease, --sky-top 2.8s ease, --ground 2.8s ease, --ss-accent 2.8s ease,
-    --ss-gray 2.8s ease, --ss-paper 2.8s ease, --vignette 2.8s ease, opacity 550ms ease;
+    --ss-gray 2.8s ease, --ss-paper 2.8s ease, --vignette 2.8s ease, --coral-soft 2.8s ease, opacity 550ms ease;
 }
 
 .station.scene[data-active] {
@@ -1160,7 +1161,7 @@
   position: absolute;
   inset: -14%;
   border-radius: 50%;
-  background: #FDE7E1;
+  background: var(--coral-soft);
 }
 
 .lock-app {
@@ -1734,6 +1735,19 @@
 }
 
 .scene--hub[data-active] #action-instructions { animation: fade-in 0.7s ease both; }
+
+/* ---------- Story acts: one day, from morning to night to a new morning ---------- */
+/* Only the paper and the soft circle behind each illustration change; the art, text and layout never do.
+   Morning keeps the defaults (warm cream, coral). Dusk is the gray fade Jack's fatigue slides already do.
+   The first slide of an act starts in the previous act's colors and fades into its own on arrival. */
+
+.station.scene[data-act="night"] { --paper: #ECEFF4; --coral-soft: #E0E4EE; }
+.station.scene[data-act="dawn"] { --paper: #F1F9F5; --coral-soft: #D6EEE6; }
+.station.scene[data-act="day"] { --paper: #F8F8F6; --coral-soft: #FDE7E1; }
+
+.station.scene[data-act-from="dusk"]:not([data-active]) { --paper: #EFEDEB; --coral-soft: #EEDFDB; }
+.station.scene[data-act-from="night"]:not([data-active]) { --paper: #ECEFF4; --coral-soft: #E0E4EE; }
+.station.scene[data-act-from="dawn"]:not([data-active]) { --paper: #F1F9F5; --coral-soft: #D6EEE6; }
 
 /* ---------- Reduced motion ---------- */
 

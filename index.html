@@ -53,7 +53,7 @@
     <main id="stage-viewport" aria-label="Reclaiming Digital Agency" hidden inert>
       <div id="stage-world">
         <!-- [SECTION: GOOD MORNING] -->
-        <section id="station-1" class="station scene scene--morning" data-station="1" data-mood="calm" data-active aria-labelledby="station-1-heading">
+        <section id="station-1" class="station scene scene--morning" data-station="1" data-act="morning" data-mood="calm" data-active aria-labelledby="station-1-heading">
           <div class="scene-canvas">
             <div class="morning-sky" aria-hidden="true"><div class="morning-sun"></div></div>
             <div class="morning-city" data-art="ss:skyline"></div>
@@ -72,7 +72,7 @@
         </section>
 
         <!-- [SECTION: MEET JACK & JILL] Storyset "Pana" college-students, two of its three students kept -->
-        <section id="station-2" class="station scene scene--meet" data-station="2" data-transition="zoom-in" data-mood="calm" inert aria-labelledby="station-2-heading">
+        <section id="station-2" class="station scene scene--meet" data-station="2" data-act="morning" data-transition="zoom-in" data-mood="calm" inert aria-labelledby="station-2-heading">
           <div class="scene-canvas">
             <div class="meet-art" data-art="ss:meet-campus"></div>
             <h1 id="station-2-heading" class="visually-hidden" tabindex="-1">Meet Jack and Jill</h1>
@@ -80,7 +80,7 @@
         </section>
 
         <!-- [SECTION: JACK INTRO] Storyset "Pana" scenes with their own characters -->
-        <section id="station-3" class="station scene scene--jack-intro" data-station="3" data-transition="slide" data-mood="calm" inert aria-labelledby="station-3-heading">
+        <section id="station-3" class="station scene scene--jack-intro" data-station="3" data-act="morning" data-transition="slide" data-mood="calm" inert aria-labelledby="station-3-heading">
           <div class="scene-canvas">
             <h1 id="station-3-heading" class="visually-hidden" tabindex="-1">Jack</h1>
             <ul class="intro-panels">
@@ -98,7 +98,7 @@
         </section>
 
         <!-- [SECTION: JACK SOCIAL MEDIA] Automatic carousel of Storyset "Pana" scenes: date-night selfie, trail photo, group selfie with friends, scrolling beside his partner -->
-        <section id="station-4" class="station scene scene--social" data-station="4" data-transition="slide" data-mood="calm" inert aria-labelledby="station-4-heading">
+        <section id="station-4" class="station scene scene--social" data-station="4" data-act="morning" data-transition="slide" data-mood="calm" inert aria-labelledby="station-4-heading">
           <div class="scene-canvas">
             <div class="social-viewport" aria-hidden="true">
               <ol class="social-track">
@@ -114,7 +114,7 @@
         </section>
 
         <!-- [SECTION: JACK FATIGUED — simple] One drained Jack; the room slowly goes grayer. -->
-        <section id="station-24" class="station scene scene--fatigued" data-station="24" data-transition="drop" inert aria-labelledby="station-24-heading">
+        <section id="station-24" class="station scene scene--fatigued" data-station="24" data-act="dusk" data-transition="drop" inert aria-labelledby="station-24-heading">
           <div class="scene-canvas">
             <div class="fatigued-art" data-art="ss:jack-fatigued"></div>
             <h1 id="station-24-heading" class="visually-hidden" tabindex="-1">Jack is worn out</h1>
@@ -122,7 +122,7 @@
         </section>
 
         <!-- [SECTION: JACK'S FATIGUE LOOP] Run, scroll, unmotivated next morning; then FOMO (~12 s) and alone (~20 s) join. A slowly turning ring. -->
-        <section id="station-25" class="station scene scene--fatigued scene--loop" data-station="25" data-transition="slide" inert aria-labelledby="station-25-heading">
+        <section id="station-25" class="station scene scene--fatigued scene--loop" data-station="25" data-act="dusk" data-transition="slide" inert aria-labelledby="station-25-heading">
           <div class="scene-canvas">
             <div class="loop-ring" aria-hidden="true">
               <svg class="loop-track" viewBox="-100 -100 200 200">
@@ -140,7 +140,7 @@
         </section>
 
         <!-- [SECTION: EVIL COMPANY] Meta's internal group chat (2020, unsealed in court filings). Each click sends the next message. -->
-        <section id="station-26" class="station scene scene--chat" data-station="26" data-transition="zoom-out" data-beats="3" inert aria-labelledby="station-26-heading">
+        <section id="station-26" class="station scene scene--chat" data-station="26" data-act="night" data-act-from="dusk" data-transition="zoom-out" data-beats="3" inert aria-labelledby="station-26-heading">
           <div class="scene-canvas">
             <h1 id="station-26-heading" class="visually-hidden" tabindex="-1">Meta's own researchers</h1>
             <p class="chat-head">Meta</p>
@@ -166,7 +166,7 @@
         </section>
 
         <!-- [STRAVA] Photo-taking impairment: the phone keeps the view, the real view loses its details. -->
-        <section id="station-27" class="station scene scene--strava" data-station="27" data-transition="slide" inert aria-labelledby="station-27-heading">
+        <section id="station-27" class="station scene scene--strava" data-station="27" data-act="night" data-transition="slide" inert aria-labelledby="station-27-heading">
           <div class="scene-canvas">
             <div class="strava-bg" data-art="ss:strava-view" aria-hidden="true"></div>
             <div class="strava-phone" aria-hidden="true">
@@ -177,7 +177,7 @@
         </section>
 
         <!-- [MEMORY EXPERIMENT] Very minimal so the room watches the speaker: one Storyset brain, slowly breathing. No clicks. -->
-        <section id="station-28" class="station scene scene--memory" data-station="28" data-transition="zoom-in" inert aria-labelledby="station-28-heading">
+        <section id="station-28" class="station scene scene--memory" data-station="28" data-act="night" data-transition="zoom-in" inert aria-labelledby="station-28-heading">
           <div class="scene-canvas">
             <div class="memory-brain" data-art="ss:memory-brain" aria-hidden="true"></div>
             <h1 id="station-28-heading" class="visually-hidden" tabindex="-1">Name your last three videos</h1>
@@ -185,7 +185,7 @@
         </section>
 
         <!-- [TIME SLIDE COMPARISON] 0 to 5 hours, starting at 2.5 in the middle; the clicker, Up/Down or the mouse move it a quarter hour at a time. -->
-        <section id="station-29" class="station scene scene--time" data-station="29" data-transition="drop" data-dy="2.7" data-scale="2.2222" inert aria-labelledby="station-29-heading">
+        <section id="station-29" class="station scene scene--time" data-station="29" data-act="night" data-transition="drop" data-dy="2.7" data-scale="2.2222" inert aria-labelledby="station-29-heading">
           <div class="scene-canvas">
             <h1 id="station-29-heading" class="visually-hidden" tabindex="-1">Your time on social media</h1>
             <div class="time-panel">
@@ -198,7 +198,7 @@
         </section>
 
         <!-- [SECTION: JILL] Tri-pane like Jack's, always the same headband Jill: student on campus, with friends, at her desk. -->
-        <section id="station-30" class="station scene scene--jack-intro scene--jill-intro" data-station="30" data-transition="rotate" data-mood="calm" inert aria-labelledby="station-30-heading">
+        <section id="station-30" class="station scene scene--jack-intro scene--jill-intro" data-station="30" data-act="dawn" data-act-from="night" data-transition="rotate" data-mood="calm" inert aria-labelledby="station-30-heading">
           <div class="scene-canvas">
             <h1 id="station-30-heading" class="visually-hidden" tabindex="-1">Jill</h1>
             <ul class="intro-panels">
@@ -210,7 +210,7 @@
         </section>
 
         <!-- [SECTION: JILL HAPPY — simple] Calm, light Jill: the opposite of Jack's gray slide. -->
-        <section id="station-31" class="station scene scene--jill-happy" data-station="31" data-transition="slide" inert aria-labelledby="station-31-heading">
+        <section id="station-31" class="station scene scene--jill-happy" data-station="31" data-act="dawn" data-transition="slide" inert aria-labelledby="station-31-heading">
           <div class="scene-canvas">
             <div class="happy-art" data-art="ss:jill-closeup" aria-hidden="true"></div>
             <h1 id="station-31-heading" class="visually-hidden" tabindex="-1">Jill is doing great</h1>
@@ -218,7 +218,7 @@
         </section>
 
         <!-- [SECTION: NO SOCIAL MEDIA] Plain app blocks in the same style as the Level 3 slide; they disappear one by one. Plays once. -->
-        <section id="station-32" class="station scene scene--nosm" data-station="32" data-transition="slide" inert aria-labelledby="station-32-heading">
+        <section id="station-32" class="station scene scene--nosm" data-station="32" data-act="dawn" data-transition="slide" inert aria-labelledby="station-32-heading">
           <div class="scene-canvas">
             <div class="nosm-row" aria-hidden="true"><span class="nosm-app nosm-app--ig" style="--i: 0" title="Instagram"><i></i></span><span class="nosm-app nosm-app--tt" style="--i: 1" title="TikTok"></span><span class="nosm-app nosm-app--sc" style="--i: 2" title="Snapchat"><i></i></span><span class="nosm-app nosm-app--fb" style="--i: 3" title="Facebook"></span><span class="nosm-app nosm-app--yt" style="--i: 4" title="YouTube"><i></i></span><span class="nosm-app nosm-app--st" style="--i: 5" title="Strava"><i></i></span></div>
             <h1 id="station-32-heading" class="visually-hidden" tabindex="-1">She walked away from social media</h1>
@@ -226,7 +226,7 @@
         </section>
 
         <!-- [CALL TO ACTION] Transition: one social app gets a lock. Friction, no words. -->
-        <section id="station-19" class="station scene scene--cta-lock" data-station="19" data-transition="swoop" data-dx="1.6" data-dy="-0.5" data-mood="calm" inert aria-labelledby="station-19-heading">
+        <section id="station-19" class="station scene scene--cta-lock" data-station="19" data-act="day" data-act-from="dawn" data-transition="swoop" data-dx="1.6" data-dy="-0.5" data-mood="calm" inert aria-labelledby="station-19-heading">
           <div class="scene-canvas">
             <div class="lock-stage" aria-hidden="true">
               <svg class="lock-app" viewBox="0 0 200 200">
@@ -248,7 +248,7 @@
         </section>
 
         <!-- [CALL TO ACTION] The game: three levels, stackable, class goal 20. This and the level slides are the focus, so they carry words. -->
-        <section id="station-20" class="station scene scene--cta scene--cta-game" data-station="20" data-transition="slide" inert aria-labelledby="station-20-heading">
+        <section id="station-20" class="station scene scene--cta scene--cta-game" data-station="20" data-act="day" data-transition="slide" inert aria-labelledby="station-20-heading">
           <div class="scene-canvas">
             <h1 id="station-20-heading" class="visually-hidden" tabindex="-1">Three levels of friction</h1>
             <p class="game-phones"><span class="game-phone-icon" aria-hidden="true"></span>Phones out</p>
@@ -263,7 +263,7 @@
         </section>
 
         <!-- [CALL TO ACTION] Level 1: two panes, iPhone and Android. -->
-        <section id="station-21" class="station scene scene--cta" data-station="21" data-level="1" data-transition="rise" inert aria-labelledby="station-21-heading">
+        <section id="station-21" class="station scene scene--cta" data-station="21" data-act="day" data-level="1" data-transition="rise" inert aria-labelledby="station-21-heading">
           <div class="scene-canvas">
             <header class="cta-head">
               <p class="cta-badge" aria-hidden="true"><span>Level</span><b>1</b></p>
@@ -293,7 +293,7 @@
         </section>
 
         <!-- [CALL TO ACTION] Level 2: one pane, the same on both phones. -->
-        <section id="station-22" class="station scene scene--cta" data-station="22" data-level="2" data-transition="rise" inert aria-labelledby="station-22-heading">
+        <section id="station-22" class="station scene scene--cta" data-station="22" data-act="day" data-level="2" data-transition="rise" inert aria-labelledby="station-22-heading">
           <div class="scene-canvas">
             <header class="cta-head">
               <p class="cta-badge" aria-hidden="true"><span>Level</span><b>2</b></p>
@@ -313,7 +313,7 @@
         </section>
 
         <!-- [CALL TO ACTION] Level 3: three panes. Instagram and Facebook share one Meta pane; only step 2 differs. -->
-        <section id="station-23" class="station scene scene--cta" data-station="23" data-level="3" data-transition="rise" inert aria-labelledby="station-23-heading">
+        <section id="station-23" class="station scene scene--cta" data-station="23" data-act="day" data-level="3" data-transition="rise" inert aria-labelledby="station-23-heading">
           <div class="scene-canvas">
             <header class="cta-head">
               <p class="cta-badge" aria-hidden="true"><span>Level</span><b>3</b></p>
@@ -359,7 +359,7 @@
         </section>
 
         <!-- [QR CODE VOTING] then one beat to [SHOW RESULTS]. Keeps every board ID the presenter code updates. -->
-        <section id="station-18" class="station scene scene--hub" data-station="18" data-transition="zoom-out" data-beats="1" inert aria-labelledby="station-18-heading">
+        <section id="station-18" class="station scene scene--hub" data-station="18" data-act="day" data-transition="zoom-out" data-beats="1" inert aria-labelledby="station-18-heading">
           <div class="scene-canvas">
             <div id="action-hub" data-widget="actions" data-goal="pending">
               <div id="action-instructions">
