@@ -1749,6 +1749,62 @@
 .station.scene[data-act-from="night"]:not([data-active]) { --paper: #ECEFF4; --coral-soft: #E0E4EE; }
 .station.scene[data-act-from="dawn"]:not([data-active]) { --paper: #F1F9F5; --coral-soft: #D6EEE6; }
 
+/* ---------- Color beats: moments in the speech where the day's light does a little more ---------- */
+
+/* Meet Jack & Jill: "one small difference sets them completely apart." Once they arrive, a warm glow settles
+   behind Jack and a mint glow behind Jill: their two paths, foreshadowed. */
+.scene--meet .scene-canvas::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(34% 58% at 41% 68%, rgb(242 107 91 / 0.14), transparent 72%),
+    radial-gradient(34% 58% at 59% 68%, rgb(46 156 138 / 0.16), transparent 72%);
+  opacity: 0;
+}
+
+.scene--meet[data-active] .scene-canvas::before { animation: fade-in 2s ease 2.2s both; }
+
+/* Jack's social media: golden late afternoon, the day moving toward dusk. */
+#station-4 { --paper: #FCEEDD; --coral-soft: #FAD9C5; }
+
+/* The fatigue loop dims a step further each time the ring grows ("small and alone"). */
+.scene--loop[data-active] { animation: loop-dusk 22s ease both; }
+
+@keyframes loop-dusk {
+  0%, 54.5% { --paper: #EFEDEB; --vignette: 0.55; }
+  60%, 90.9% { --paper: #E9E7E8; --vignette: 0.75; }
+  96.4%, 100% { --paper: #E3E2E6; --vignette: 0.95; }
+}
+
+/* Meta's chat: the deepest, coolest point of night. */
+#station-26[data-active] { --paper: #E2E7F0; --coral-soft: #D7DDEA; }
+
+/* No social media: "that one choice changed everything." The paper brightens toward sunrise as the apps go. */
+#station-32[data-active] { animation: apps-sunrise 5.8s ease 1.4s both; }
+
+@keyframes apps-sunrise {
+  from { --paper: #F1F9F5; }
+  to { --paper: #FFF7E8; }
+}
+
+/* Each level's paper carries a faint tint of its own color. */
+.station.scene.scene--cta[data-level="1"] { --paper: #EEF7F4; }
+.station.scene.scene--cta[data-level="2"] { --paper: #FBF4E7; }
+.station.scene.scene--cta[data-level="3"] { --paper: #FCEFEB; }
+
+/* Results: when the class reaches 20, a warm glow blooms behind the total. */
+.scene--hub #action-hub::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(45% 55% at 50% 26%, rgb(242 107 91 / 0.16), transparent 72%);
+  opacity: 0;
+  transition: opacity 1.6s ease;
+}
+
+.scene--hub[data-beat="1"] #action-hub[data-goal="achieved"]::before { opacity: 1; }
+
 /* ---------- Reduced motion ---------- */
 
 @media (prefers-reduced-motion: reduce) {
