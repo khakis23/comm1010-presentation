@@ -1003,7 +1003,21 @@
 /* ---------- Jill: tri-pane, happy, and no social media ---------- */
 
 /* The tri-pane reuses Jack's intro cards; her scenes get the same quiet layer motion. */
-.scene--jill-intro :is([data-layer="character"], [data-layer="characters"]) { animation: ss-breathe 4s ease-in-out infinite; }
+/* Quiet life in each card: Jill breathes, the friends sway together, plants drift, the campus Jill shifts her weight. */
+.scene--jill-intro :is([data-layer="character"], [data-layer="characters"], [data-layer^="character-"], [data-layer="plant"], [data-layer="plants"], [data-layer="mug"]) {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.scene--jill-intro [data-storyset="jill-campus"] [data-layer="character-3"] { animation: ss-breathe 3.6s ease-in-out infinite; }
+.scene--jill-intro [data-storyset="jill-friends"] [data-layer="characters"] { animation: friends-sway 4.5s ease-in-out infinite alternate; }
+.scene--jill-intro [data-storyset="jill-happy"] [data-layer="character"] { animation: ss-float-soft 5s ease-in-out infinite; }
+.scene--jill-intro :is([data-layer="plant"], [data-layer="plants"]) { animation: ss-sway 5s ease-in-out infinite alternate; }
+
+@keyframes friends-sway {
+  from { transform: rotate(-1deg); }
+  to { transform: rotate(1deg); }
+}
 
 .scene--jill-happy {
   --paper: #FFF8EE;
