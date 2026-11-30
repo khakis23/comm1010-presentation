@@ -69,23 +69,23 @@ Obviously, Jack and Jill are fictional characters, but their stories are not. Ju
 
 ## Call to Action
 
-[SECTION: Add some friction — something to do with friction and uninteional habit, keep it simple and basic, just a transition slide to let audience know that I am transitioning to my call to action]
+[SECTION: Add some friction]
 You don’t have to go cold turkey like I did, just add some friction. Think about it: most of the time, you don’t intentionally open TikTok or Instagram; you do it out of habit because engineering teams designed those apps to hijack your instincts.
 
-[SECTION: Three levels of friction — minimal words, use keywords]
+[SECTION: Three levels of friction]
 To help you take that control back right now, let’s turn this into a quick game. I have 3 levels of friction—each one worth more points, and all of them stackable across as many apps or accounts as you want. Together, let’s aim to hit at least 20 points as a class today. So go ahead and pull out your phone, even if you aren’t sure you’ll join in, and keep track of your points as we go.
 
 ### Level 1 — Add Friction (1 pt)
 Level 1 is easy, and I recommend everyone try it. Both iPhone and Android have hidden folders that pull an app off your home screen and require Face ID or a fingerprint to open—breaking that muscle-memory habit when you only meant to check your email.
-[SECTION: Level 1: Lock an app — two pane, minimal but sufficient directions for newbs to perform this action on the latest version of android and IOS (labeled Andoird and IOS)]
+[SECTION: Level 1: Lock an app]
 
 ### Level 2 — Add a Hurdle (3 pts)
 Level 2 is a classic hurdle: delete a social media app off your phone. It won’t erase your account or data, and you can redownload it anytime—but forcing yourself to actually log back in adds real friction.
-[SECTION: Level 2: Delete an app — single pane, same on both devices (easy)]
+[SECTION: Level 2: Delete an app]
 
 ### Level 3 — Freedom (10pts)
 Level 3 is ultimate freedom—and yes, it’s a big step. If you’re ready to take away every last lever these algorithms have over your attention, delete one social media account permanently right now.
-[SECTION: Level 3: Delete an account — triple pane (if possible), show instagram, TikTok, and facebook]
+[SECTION: Level 3: Delete an account]
 
 [SECTION: Scan to log your points]
 Now let’s see how we did as a class. Scan this QR code to open an anonymous poll and submit your points right now.
