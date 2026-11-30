@@ -1024,6 +1024,136 @@
 
 .scene--time[data-active] .time-panel { animation: rise-in 0.8s var(--ease-out) both; }
 
+/* ---------- Jill: tri-pane, happy, and no social media ---------- */
+
+/* The tri-pane reuses Jack's intro cards; her scenes get the same quiet layer motion. */
+.scene--jill-intro :is([data-layer="character"], [data-layer="characters"]) { animation: ss-breathe 4s ease-in-out infinite; }
+
+.scene--jill-happy {
+  --paper: #FFF8EE;
+  --coral-soft: #FDE7E1;
+}
+
+.scene--jill-happy .scene-canvas {
+  background: radial-gradient(70% 60% at 50% 20%, #FFFFFF 0%, transparent 70%), var(--paper);
+}
+
+.happy-art {
+  position: absolute;
+  inset: 8cqh 24cqw 6cqh;
+}
+
+.happy-art::before {
+  content: "";
+  position: absolute;
+  inset: 2% 10% 4%;
+  border-radius: 50%;
+  background: var(--coral-soft);
+}
+
+.scene .happy-art > svg {
+  position: relative;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.scene--jill-happy[data-active] .happy-art { animation: rise-in 1s var(--ease-out) both; }
+
+.scene--jill-happy :is([data-layer="character"], [data-layer="plant"]) {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.scene--jill-happy [data-layer="character"] { animation: ss-float-soft 5s ease-in-out infinite; }
+.scene--jill-happy [data-layer="plant"] { animation: ss-sway 5s ease-in-out infinite alternate; }
+
+@keyframes ss-float-soft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-1.5%); }
+}
+
+/* No social media: the home screen empties, app by app. */
+.scene--nosm {
+  --paper: #FBF6F0;
+  --coral-soft: #FDE7E1;
+}
+
+.scene--nosm .scene-canvas { background: radial-gradient(60% 50% at 50% 0%, #FFFFFF 0%, transparent 70%), var(--paper); }
+
+.nosm-phone {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  block-size: 84cqh;
+  aspect-ratio: 9 / 17;
+  translate: -50% -50%;
+  border: 1.3cqh solid var(--ss-ink);
+  border-radius: 5cqh;
+  background: #FFFFFF;
+  box-shadow: 0 2cqh 5cqh rgb(38 50 56 / 0.18);
+}
+
+.nosm-phone::after {
+  content: "";
+  position: absolute;
+  top: 1.6cqh;
+  left: 50%;
+  inline-size: 28%;
+  block-size: 1.6cqh;
+  border-radius: 1cqh;
+  background: var(--ss-ink);
+  translate: -50% 0;
+}
+
+/* Once the last app is gone, a soft warm glow settles into the empty screen. */
+.nosm-phone::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 3.6cqh;
+  background: radial-gradient(70% 55% at 50% 45%, var(--coral-soft) 0%, #FFFFFF 75%);
+  opacity: 0;
+}
+
+.scene--nosm[data-active] .nosm-phone::before { animation: fade-in 1.6s ease 5.6s both; }
+
+.nosm-grid {
+  position: absolute;
+  inset: 14% 12% auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3.4cqh 2.6cqh;
+}
+
+.nosm-tile {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 24%;
+  background: var(--c);
+}
+
+.nosm-tile svg { inline-size: 72%; block-size: 72%; }
+
+/* A brief wiggle (like deleting on a phone), then each tile pops away in turn. */
+.scene--nosm[data-active] .nosm-phone { animation: rise-in 0.8s var(--ease-out) both; }
+.scene--nosm[data-active] .nosm-tile {
+  animation:
+    tile-wiggle 0.28s ease-in-out 1.1s 4 alternate,
+    tile-pop 0.45s cubic-bezier(0.5, -0.4, 0.7, 0.4) calc(2.4s + var(--i) * 0.32s) both;
+}
+
+@keyframes tile-wiggle {
+  from { rotate: -3deg; }
+  to { rotate: 3deg; }
+}
+
+@keyframes tile-pop {
+  0% { transform: scale(1); opacity: 1; }
+  35% { transform: scale(1.12); opacity: 1; }
+  100% { transform: scale(0); opacity: 0; }
+}
+
 /* ---------- Call to action ---------- */
 /* From here the slides are the focus, not a backdrop: words are allowed, but only the exact button labels and
    numbers people need. Every level slide shares one header (badge, name, points) and one color. */

@@ -27,5 +27,9 @@
   {"name": "chat-suit", "style": "pana", "query": "leader", "id": 8530, "slug": "leader", "drop": ["background-simple", "background-complete", "speech-bubble", "plants", "desk"], "viewBox": "262 40 170 170"},
   {"name": "chat-boss", "style": "pana", "query": "businessman", "id": 2145, "slug": "businessman", "drop": ["background-simple", "background-complete", "floor", "briefcase", "plant", "desk"], "viewBox": "226 46 96 96"},
   {"name": "strava-view", "style": "pana", "query": "forest", "id": 2974, "slug": "forest", "drop": ["background-simple"], "viewBox": "-43 22 836 470"},
-  {"name": "memory-brain", "style": "pana", "query": "brain", "id": 12074, "slug": "brain-organ", "drop": ["background-simple", "background-complete"], "viewBox": "46 61 398 398"}
+  {"name": "memory-brain", "style": "pana", "query": "brain", "id": 12074, "slug": "brain-organ", "drop": ["background-simple", "background-complete"], "viewBox": "46 61 398 398"},
+  {"name": "jill-study", "style": "pana", "query": "studying", "id": 2113, "slug": "studying", "drop": ["background-simple", "background-complete"], "viewBox": "60 105 560 375"},
+  {"name": "jill-friends", "style": "pana", "query": "friendship", "id": 7103, "slug": "friendship-day", "drop": ["background-simple", "background-complete", "text"], "viewBox": "50 28 400 465"},
+  {"name": "jill-work", "style": "pana", "query": "working", "id": 1259, "slug": "working", "drop": ["background-simple", "background-complete", "tasks"], "viewBox": "27 175 446 275"},
+  {"name": "jill-happy", "style": "pana", "query": "peace of mind", "id": 8331, "slug": "peace-of-mind", "drop": ["background-simple", "background-complete", "speech-bubble", "shelf"], "viewBox": "22 87 456 407"}
 ]
