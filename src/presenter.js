@@ -256,7 +256,32 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
-for (const control of [start, simulate, reset]) {
+// Time slide: hours a day on social media, shown as years of life from age 20 to 80 (hours / 24 of 60 years).
+const timeSlider = get('time-hours');
+const timeStation = get('station-29');
+const oneDecimal = (number) => number.toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 2 });
+function renderTime() {
+  const hours = timeSlider.valueAsNumber;
+  const years = hours * 60 / 24;
+  timeSlider.setAttribute('aria-valuetext', `${oneDecimal(hours)} hours a day, ${oneDecimal(years)} years of life`);
+  get('time-hours-value').value = oneDecimal(hours);
+  get('time-years').value = oneDecimal(years);
+  get('time-life').style.setProperty('--years', String(years));
+}
+timeSlider.addEventListener('input', renderTime);
+// After a mouse drag, hand the keyboard back so Left/Right keep changing slides.
+timeSlider.addEventListener('pointerup', () => timeSlider.blur());
+// Up/Down set the slider on its slide without clicking it.
+document.addEventListener('keydown', (event) => {
+  if (!timeStation.hasAttribute('data-active') || event.target === timeSlider) return;
+  if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return;
+  event.preventDefault();
+  timeSlider.value = String(timeSlider.valueAsNumber + (event.key === 'ArrowUp' ? 0.5 : -0.5));
+  renderTime();
+});
+renderTime();
+
+for (const control of [start, simulate, reset, timeSlider]) {
   control.disabled = false;
 }
 if (camera.hasStationLink) presentation.enter();

@@ -883,6 +883,220 @@
 @keyframes detail-fade { to { opacity: 0.1; } }
 @keyframes view-drain { to { filter: grayscale(1); opacity: 0.45; } }
 
+/* ---------- Memory experiment: one quiet thought bubble ---------- */
+/* Kept minimal so the room watches the speaker. Beat 1: short-form clips flash and dissolve to ghosts.
+   Beat 2: long-form videos settle in and stay clear. */
+
+.scene--memory {
+  --paper: #FBF6F0;
+  --coral: #F26B5B;
+  --coral-soft: #FDE7E1;
+}
+
+.scene--memory .scene-canvas { background: var(--paper); }
+
+.memory-thought {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  inline-size: 64cqh;
+  aspect-ratio: 1.45;
+  translate: -50% -50%;
+}
+
+.scene--memory[data-active] .memory-thought { animation: fade-in 1s ease both, memory-float 7s ease-in-out infinite alternate; }
+
+@keyframes memory-float {
+  from { transform: translateY(-1.2cqh); }
+  to { transform: translateY(1.2cqh); }
+}
+
+/* A rounded cloud: the main body plus soft bumps. */
+.memory-cloud {
+  position: absolute;
+  inset: 8% 4% 14%;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: #FFFFFF;
+  box-shadow: 0 0 0 0.6cqh var(--ss-ink), 0 2cqh 4cqh rgb(120 70 50 / 0.1);
+}
+
+.memory-cloud::before,
+.memory-cloud::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow: 0 0 0 0.6cqh var(--ss-ink);
+}
+
+.memory-cloud::before { inline-size: 38%; aspect-ratio: 1; left: 12%; top: -22%; }
+.memory-cloud::after { inline-size: 30%; aspect-ratio: 1; right: 16%; top: -14%; }
+
+.memory-puff {
+  position: absolute;
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow: 0 0 0 0.5cqh var(--ss-ink);
+}
+
+.memory-puff--1 { inline-size: 7%; aspect-ratio: 1; left: 12%; bottom: 4%; }
+.memory-puff--2 { inline-size: 4%; aspect-ratio: 1; left: 6%; bottom: -6%; }
+
+.memory-set {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  gap: 3cqh;
+  position: relative;
+  z-index: 1;
+}
+
+.memory-set i {
+  display: block;
+  border-radius: 1.4cqh;
+  opacity: 0;
+}
+
+/* Short-form: vertical clips. */
+.memory-set--short i { inline-size: 7cqh; aspect-ratio: 9 / 16; background: var(--coral); }
+
+/* Long-form: wide videos with a play button. */
+.memory-set--long i {
+  position: relative;
+  inline-size: 13cqh;
+  aspect-ratio: 16 / 9;
+  background: var(--ss-ink);
+}
+
+.memory-set--long i::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -35% -50%;
+  border-style: solid;
+  border-width: 1.2cqh 0 1.2cqh 2cqh;
+  border-color: transparent transparent transparent #FFFFFF;
+}
+
+.scene--memory[data-beat="1"] .memory-set--short i { animation: clip-forget 2.6s ease both; }
+.scene--memory[data-beat="1"] .memory-set--short i:nth-child(2) { animation-delay: 0.25s; }
+.scene--memory[data-beat="1"] .memory-set--short i:nth-child(3) { animation-delay: 0.5s; }
+
+.scene--memory[data-beat="2"] .memory-set--long i { animation: video-settle 0.8s var(--ease-out) both; }
+.scene--memory[data-beat="2"] .memory-set--long i:nth-child(2) { animation-delay: 0.2s; }
+.scene--memory[data-beat="2"] .memory-set--long i:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes clip-forget {
+  0% { opacity: 0; transform: translateY(2cqh); filter: none; }
+  18%, 40% { opacity: 1; transform: none; filter: none; }
+  100% { opacity: 0.12; transform: none; filter: blur(0.8cqh); }
+}
+
+@keyframes video-settle {
+  from { opacity: 0; transform: translateY(2cqh) scale(0.92); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- Time slide: hours a day as years of life ---------- */
+
+.scene--time {
+  --paper: #FBF6F0;
+  --coral: #F26B5B;
+  --muted: #66767D;
+}
+
+.scene--time .scene-canvas { background: radial-gradient(60% 50% at 50% 0%, #FFFFFF 0%, transparent 70%), var(--paper); }
+
+.time-panel {
+  position: absolute;
+  inset: 8cqh 10cqw 7cqh;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 3.2cqh;
+}
+
+.time-readout,
+.time-result {
+  display: flex;
+  align-items: baseline;
+  gap: 2cqh;
+  margin: 0;
+  font-weight: 800;
+  color: var(--ss-ink);
+}
+
+.time-readout output { font-size: 13cqh; line-height: 1; font-variant-numeric: tabular-nums; }
+.time-readout span { font-size: 4.6cqh; color: var(--muted); }
+
+.time-result output { font-size: 10cqh; line-height: 1; color: var(--coral); font-variant-numeric: tabular-nums; }
+.time-result span { font-size: 4cqh; color: var(--muted); }
+.time-equals { font-size: 6cqh; color: var(--muted); }
+
+.time-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  inline-size: 70cqw;
+  block-size: 6cqh;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.time-slider::-webkit-slider-runnable-track { block-size: 1.4cqh; border-radius: 1cqh; background: #E6DED4; }
+.time-slider::-moz-range-track { block-size: 1.4cqh; border-radius: 1cqh; background: #E6DED4; }
+
+.time-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  inline-size: 5.4cqh;
+  block-size: 5.4cqh;
+  margin-block-start: -2cqh;
+  border: 0.8cqh solid #FFFFFF;
+  border-radius: 50%;
+  background: var(--ss-ink);
+  box-shadow: 0 0.6cqh 1.6cqh rgb(38 50 56 / 0.25);
+}
+
+.time-slider::-moz-range-thumb {
+  inline-size: 4cqh;
+  block-size: 4cqh;
+  border: 0.8cqh solid #FFFFFF;
+  border-radius: 50%;
+  background: var(--ss-ink);
+}
+
+.time-slider:focus-visible { outline: 0.4cqh solid var(--coral); outline-offset: 0.6cqh; border-radius: 1cqh; }
+
+/* Sixty squares, one per year from 20 to 80; each fills by how much of that year the hours add up to. */
+.time-life {
+  display: grid;
+  grid-template-columns: repeat(20, 1fr);
+  gap: 0.8cqh;
+  inline-size: 70cqw;
+}
+
+.time-life span {
+  aspect-ratio: 1;
+  border-radius: 0.8cqh;
+  background:
+    linear-gradient(var(--coral), var(--coral)) left / calc(clamp(0, var(--years) - var(--i), 1) * 100%) 100% no-repeat,
+    #ECE4DA;
+  transition: background-size 0.25s ease;
+}
+
+.time-note {
+  margin: -1cqh 0 0;
+  font-size: 2.4cqh;
+  font-weight: 800;
+  color: var(--muted);
+}
+
+.scene--time[data-active] .time-panel { animation: rise-in 0.8s var(--ease-out) both; }
+
 /* ---------- Call to action ---------- */
 /* From here the slides are the focus, not a backdrop: words are allowed, but only the exact button labels and
    numbers people need. Every level slide shares one header (badge, name, points) and one color. */
