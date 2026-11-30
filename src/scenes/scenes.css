@@ -798,71 +798,70 @@
 .scene--chat[data-active] .chat-head { animation: fade-in 0.8s ease both; }
 
 /* ---------- Strava: through the viewfinder ---------- */
-/* The phone's screen is a window onto the same art, aligned exactly, so it shows the same view. After the phone
-   rises in, the real view outside it loses its details one by one and drains to gray. Plays once, then holds. */
+/* A phone held sideways, like shooting a big view: its screen shows the whole scene, zoomed out. After it rises
+   in, the real view behind it loses its details one by one and drains to gray. Plays once, then holds. */
 
 .scene--strava {
   --paper: #FBF6F0;
-  --px: 38cqw;
-  --py: 9cqh;
-  --pw: 21cqw;
-  --ph: 82cqh;
-  --pb: 1.2cqh;
+  --pb: 1.3cqh;
 }
 
 .scene--strava .scene-canvas { background: var(--paper); }
 
-.strava-bg,
-.strava-screen-art {
+.strava-bg {
   position: absolute;
-  inline-size: 100cqw;
-  block-size: 100cqh;
+  inset: 0;
 }
 
-.strava-bg { inset: 0; }
-
-.scene .strava-bg > svg,
-.scene .strava-screen-art > svg {
+.scene .strava-bg > svg {
   inline-size: 100%;
   block-size: 100%;
 }
 
 .strava-phone {
   position: absolute;
-  left: var(--px);
-  top: var(--py);
-  inline-size: var(--pw);
-  block-size: var(--ph);
+  left: 50%;
+  top: 52%;
+  inline-size: 58cqw;
+  block-size: 46cqh;
+  translate: -50% -50%;
   border: var(--pb) solid var(--ss-ink);
-  border-radius: 4.6cqh;
+  border-radius: 5cqh;
   background: #FFFFFF;
   box-shadow: 0 2cqh 5cqh rgb(38 50 56 / 0.25);
   overflow: hidden;
 }
 
-/* A small speaker notch. */
+/* The speaker notch sits on the short side when the phone is sideways. */
 .strava-phone::after {
   content: "";
   position: absolute;
-  top: 1.4cqh;
-  left: 50%;
-  inline-size: 28%;
-  block-size: 1.6cqh;
+  left: 1.4cqh;
+  top: 50%;
+  inline-size: 1.6cqh;
+  block-size: 26%;
   border-radius: 1cqh;
   background: var(--ss-ink);
-  translate: -50% 0;
+  translate: 0 -50%;
 }
 
 .strava-screen {
   position: absolute;
   inset: 0;
+  display: grid;
+  place-items: center;
   overflow: hidden;
 }
 
-/* Undo the phone's offset (and its border) so the screen lines up with the view behind it. */
+/* The full scene at the screen's width; a little sky and ground trim off the top and bottom. */
 .strava-screen-art {
-  left: calc(-1 * (var(--px) + var(--pb)));
-  top: calc(-1 * (var(--py) + var(--pb)));
+  inline-size: 100%;
+  aspect-ratio: 836 / 470;
+}
+
+.scene .strava-screen-art > svg {
+  inline-size: 100%;
+  block-size: 100%;
 }
 
 .scene--strava[data-active] .strava-phone { animation: phone-raise 0.9s var(--ease-out) 1.2s both; }
