@@ -865,7 +865,7 @@
   block-size: 100%;
 }
 
-.scene--strava[data-active] .strava-phone { animation: phone-raise 0.9s var(--ease-out) 1.2s both; }
+.scene--strava[data-active] .strava-phone { animation: phone-raise 0.9s var(--ease-out) 5.2s both; }
 
 @keyframes phone-raise {
   from { opacity: 0; transform: translateY(12cqh) scale(0.94); }
@@ -873,13 +873,13 @@
 }
 
 /* Outside the phone, details drop away, then the color drains. */
-.scene--strava[data-active] .strava-bg [data-layer="deer"] { animation: detail-fade 0.9s ease 2.4s both; }
-.scene--strava[data-active] .strava-bg [data-layer="plants"] { animation: detail-fade 0.9s ease 2.9s both; }
-.scene--strava[data-active] .strava-bg [data-layer="rock"] { animation: detail-fade 0.9s ease 3.3s both; }
-.scene--strava[data-active] .strava-bg [data-layer="trees"] { animation: detail-fade 1s ease 3.8s both; }
-.scene--strava[data-active] .strava-bg [data-layer="sun"] { animation: detail-fade 1s ease 4.3s both; }
-.scene--strava[data-active] .strava-bg [data-layer="background-complete"] { animation: detail-fade 1s ease 4.7s both; }
-.scene--strava[data-active] .strava-bg { animation: view-drain 1.6s ease 5.1s both; }
+.scene--strava[data-active] .strava-bg [data-layer="deer"] { animation: detail-fade 1.3s ease 6.4s both; }
+.scene--strava[data-active] .strava-bg [data-layer="plants"] { animation: detail-fade 1.3s ease 7.1s both; }
+.scene--strava[data-active] .strava-bg [data-layer="rock"] { animation: detail-fade 1.3s ease 7.7s both; }
+.scene--strava[data-active] .strava-bg [data-layer="trees"] { animation: detail-fade 1.5s ease 8.4s both; }
+.scene--strava[data-active] .strava-bg [data-layer="sun"] { animation: detail-fade 1.5s ease 9.2s both; }
+.scene--strava[data-active] .strava-bg [data-layer="background-complete"] { animation: detail-fade 1.5s ease 9.8s both; }
+.scene--strava[data-active] .strava-bg { animation: view-drain 2.3s ease 10.4s both; }
 
 @keyframes detail-fade { to { opacity: 0.1; } }
 @keyframes view-drain { to { filter: grayscale(1); opacity: 0.45; } }
