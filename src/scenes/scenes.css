@@ -798,6 +798,21 @@
 
 .scene--chat[data-active] .chat-head { animation: fade-in 0.8s ease both; }
 
+/* ---------- Strava logo: our made-up mark, centered and still ---------- */
+
+.scene--strava-logo .scene-canvas { background: #F7F7EF; }
+
+.strava-logo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  inline-size: 36cqh;
+  block-size: 36cqh;
+  translate: -50% -50%;
+}
+
+.scene--strava-logo[data-active] .strava-logo { animation: rise-in 0.8s var(--ease-out) 0.3s both; }
+
 /* ---------- Strava: through the viewfinder ---------- */
 /* A phone held sideways, like shooting a big view: its screen shows the whole scene, zoomed out. After it rises
    in, the real view behind it loses its details one by one and drains to gray. Plays once, then holds. */
